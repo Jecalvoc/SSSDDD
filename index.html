@@ -3,510 +3,914 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluación Vocacional y de Perfil de Trabajo</title>
+    <title>Prueba de Orientación Vocacional - ICFES Style</title>
     <style>
         :root {
-            --primary: #2c3e50;
-            --secondary: #27ae60;
-            --background: #f4f7f6;
-            --card-bg: #ffffff;
-            --text: #333333;
-            --border: #e0e0e0;
+            --icfes-blue: #003366;
+            --icfes-light-blue: #0056b3;
+            --icfes-accent: #f39c12;
+            --bg-gray: #f4f6f9;
+            --text-color: #2c3e50;
+            --border-color: #dcdfe6;
+            --success-color: #27ae60;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--background);
-            color: var(--text);
-            line-height: 1.6;
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
-        h1, h2, h3 {
-            color: var(--primary);
-        }
-        h1 {
-            text-align: center;
-            border-bottom: 2px solid var(--secondary);
-            padding-bottom: 10px;
-        }
-        .module {
-            margin-bottom: 40px;
-            padding: 20px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background-color: #fafafa;
-        }
-        .question-block {
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        .question-title {
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #2980b9;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-        input[type="radio"] {
-            margin-right: 10px;
-        }
-        textarea {
-            width: 100%;
-            height: 80px;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            resize: vertical;
-            font-family: inherit;
-        }
-        button {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: var(--secondary);
+
+        header {
+            background-color: var(--icfes-blue);
             color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.1em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        button:hover {
-            background-color: #219a52;
-        }
-        #results {
-            display: none;
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #e8f8f5;
-            border-left: 5px solid var(--secondary);
-            border-radius: 5px;
-        }
-        .career-card {
-            background: white;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-        .career-title {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        .career-match {
-            color: var(--secondary);
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        .likert-scale {
+            padding: 15px 30px;
             display: flex;
             justify-content: space-between;
-            max-width: 400px;
-            margin-top: 10px;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
-        .likert-option {
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .user-info-bar {
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 12px;
+            border-radius: 4px;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        /* Modal Inicial */
+        #welcome-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
             text-align: center;
         }
-        .save-notice {
-            text-align: center;
-            color: #7f8c8d;
-            font-size: 0.9em;
-            margin-top: 10px;
+
+        .modal-content input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: var(--icfes-light-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--icfes-blue);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #219150;
+        }
+
+        /* Interfaz de Examen */
+        .test-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+
+        .module-header {
+            background: var(--icfes-blue);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px 4px 0 0;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .question-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f0f4f8;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+            margin-top: 3px;
+        }
+
+        /* Cuadrícula de Navegación */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .nav-btn {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .nav-btn.answered {
+            background-color: var(--icfes-light-blue);
+            color: white;
+            border-color: var(--icfes-light-blue);
+        }
+
+        .nav-btn.active {
+            border: 2px solid var(--icfes-accent);
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        /* Pantalla de Resultados */
+        #results-screen {
+            display: none;
+        }
+
+        .career-card {
+            border-left: 5px solid var(--icfes-accent);
+            background: #fff8ec;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Evaluación de Perfil Profesional y Entorno Laboral</h1>
-    <p>Responde a las siguientes situaciones para descubrir las carreras y entornos de trabajo que mejor se alinean con tu perfil.</p>
-    
-    <form id="evaluationForm">
-        <!-- El contenido se genera dinámicamente con JavaScript -->
-        <div id="formContent"></div>
+    <header>
+        <h1>SISTEMA DE EVALUACIÓN VOCACIONAL (TIPO ICFES)</h1>
+        <div class="user-info-bar" id="user-display">Estudiante: No registrado</div>
+    </header>
 
-        <button type="button" onclick="calculateResults()">Finalizar y Ver Resultados</button>
-        <p class="save-notice">Tus respuestas se guardan automáticamente en tu navegador.</p>
-    </form>
-
-    <div id="results">
-        <h2>Tus Resultados y Recomendaciones</h2>
-        <p>Basado en tus preferencias de modalidad, impacto, ritmo de vida y áreas de interés, estas son las 3 carreras más alineadas a tu perfil, junto con el porcentaje de similitud a la labor y aprendizaje esencial:</p>
-        <div id="careerRecommendations"></div>
+    <!-- Modal para ingresar el nombre -->
+    <div id="welcome-modal">
+        <div class="modal-content">
+            <h2>Bienvenido a la Prueba Vocacional</h2>
+            <p style="margin-top:10px; color:#666;">Ingresa tu nombre completo para comenzar la evaluación de 100 reactivos/preguntas distribuidas por módulos.</p>
+            <input type="text" id="student-name-input" placeholder="Nombre completo del estudiante..." autofocus>
+            <button class="btn" onclick="startTest()">Iniciar Prueba</button>
+        </div>
     </div>
-</div>
 
-<script>
-    // Estructura de datos con las 120 preguntas (o secciones exactas solicitadas)
-    const questionsData = [
-        {
-            module: "Módulo 1: Modalidad de Trabajo y Geografía (El 'Dónde')",
-            description: "Objetivo: Definir si el estudiante es un nómada digital rural, un habitante de hubs de innovación o un trabajador de campo en territorios rurales/PDET.",
-            questions: [
-                { id: "m1_1", type: "mc", text: "La vista desde tu 'oficina': Si pudieras elegir tu ventana ideal para trabajar 8 horas al día, ¿cuál prefieres?", options: [
-                    { value: "C", text: "La selva, el río o los cultivos extensivos, con botas puestas y contacto directo con la tierra." },
-                    { value: "A", text: "Las montañas y calles empedradas de un Pueblo Patrimonio." },
-                    { value: "B", text: "El skyline de un hub de innovación con cafeterías de especialidad y coworkings." }
-                ]},
-                { id: "m1_2", type: "mc", text: "El dilema de la conectividad: Estás en un pueblo hermoso en los Andes, pero el internet satelital se cae justo cuando debes entregar un proyecto global. ¿Cómo te sientes?", options: [
-                    { value: "B", text: "Tranquilo; tengo un plan de respaldo con datos móviles y sé cómo gestionar la ansiedad." },
-                    { value: "A", text: "Frustrado; prefiero vivir en la ciudad donde la fibra óptica es infalible." }
-                ]},
-                { id: "m1_3", type: "mc", text: "Tu red social y ocio: Después de cerrar tu laptop a las 6:00 p.m., ¿qué prefieres hacer?", options: [
-                    { value: "A", text: "Ir a un meetup de tecnología, un concierto indie o una feria de emprendimiento." },
-                    { value: "B", text: "Caminar por la plaza, interactuar con los locales y disfrutar la tranquilidad." },
-                    { value: "C", text: "Compartir un café o una cena con la comunidad local, escuchando sus historias y necesidades." }
-                ]},
-                { id: "m1_4", type: "mc", text: "La logística del día a día: ¿Cómo prefieres resolver tus trámites básicos?", options: [
-                    { value: "A", text: "Todo debe estar a menos de 15 minutos en carro o TransMilenio/Metro." },
-                    { value: "B", text: "Me adapto a pedir todo por apps de domicilios y hacer viajes mensuales a la ciudad." },
-                    { value: "C", text: "Hago parte de las redes comunitarias del territorio; aquí nos ayudamos entre vecinos." }
-                ]},
-                { id: "m1_5", type: "mc", text: "El tipo de colaboración: Tu equipo está disperso. ¿Cómo prefieres trabajar?", options: [
-                    { value: "A", text: "100% asíncrono: cada uno en su casa/pueblo, nos reunimos por Zoom una vez a la semana." },
-                    { value: "B", text: "Presencial diario: me encanta la energía de la oficina, la pizarra física y el café con colegas." },
-                    { value: "C", text: "Híbrido de campo: paso 3 semanas en el territorio con la gente y 1 semana en la ciudad." }
-                ]},
-                { id: "m1_6", type: "mc", text: "Tolerancia a la incomodidad física: En tu trabajo ideal, ¿cuánto esfuerzo físico o exposición al clima estás dispuesto a soportar?", options: [
-                    { value: "A", text: "Cero. Prefiero clima controlado, silla ergonómica y aire acondicionado." },
-                    { value: "B", text: "Bajo/Medio. No me importa caminar por calles empinadas o clima frío." },
-                    { value: "C", text: "Alto. Estoy dispuesto a dormir en hamaca, soportar lluvia, sol o viajar en chiva/canoa." }
-                ]},
-                { id: "m1_7", type: "mc", text: "Inglés y globalización: ¿Qué rol juega el idioma y la cultura extranjera en tu entorno laboral ideal?", options: [
-                    { value: "A", text: "Vital. Trabajo para empresas en EE.UU. o Europa, gano en dólares." },
-                    { value: "B", text: "Importante. Trabajo en multinacionales en Bogotá/Medellín con colegas de toda Latam." },
-                    { value: "C", text: "Secundario. Mi trabajo es 100% con comunidades locales o instituciones del Estado." }
-                ]},
-                { id: "m1_8", type: "mc", text: "El costo de vida vs. Ingresos: ¿Qué ecuación prefieres?", options: [
-                    { value: "A", text: "Ganar en dólares/euros, pero gastar en una ciudad costosa donde la renta es cara." },
-                    { value: "B", text: "Ganar en dólares/euros, pero vivir en un pueblo colombiano donde el costo de vida es bajísimo." },
-                    { value: "C", text: "Ganar en pesos colombianos, con un salario justo pero modesto, integrado en la economía local." }
-                ]},
-                { id: "m1_9", type: "mc", text: "Movilidad y transporte: ¿Cómo te mueves en tu día a día?", options: [
-                    { value: "A", text: "En bicicleta, patinete eléctrico o transporte público masivo." },
-                    { value: "B", text: "Caminando; mi pueblo es pequeño y todo queda cerca." },
-                    { value: "C", text: "En moto, lancha o vehículo 4x4; las distancias son largas y vías destapadas." }
-                ]},
-                { id: "m1_10", type: "mc", text: "Tu 'Norte' Geográfico: Si te ofrecen el mismo salario, ¿dónde firmas mañana?", options: [
-                    { value: "A", text: "En un rascacielos en el centro financiero de Bogotá o Medellín." },
-                    { value: "B", text: "En una casa de bahareque adaptada como oficina en el Eje Cafetero o la Costa." },
-                    { value: "C", text: "En una base de operaciones en los Llanos, la Amazonía o el Pacífico colombiano." }
-                ]}
+    <main>
+        <!-- Panel del Test -->
+        <div id="test-screen" class="test-container hidden">
+            <div>
+                <div class="card">
+                    <div class="module-header" id="module-title">Módulo 1</div>
+                    <div class="question-title" id="question-text">Cargando pregunta...</div>
+                    <div class="options-container" id="options-box"></div>
+                    <div class="controls">
+                        <button class="btn" id="btn-prev" onclick="navigate(-1)">Anterior</button>
+                        <button class="btn" id="btn-next" onclick="navigate(1)">Siguiente</button>
+                        <button class="btn btn-success hidden" id="btn-finish" onclick="calculateResults()">Finalizar y Ver Resultados</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navegador Hoja de Respuestas -->
+            <div class="card">
+                <h3>Hoja de Respuestas</h3>
+                <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">Asegúrate de responder todas las preguntas.</p>
+                <div class="nav-grid" id="question-grid"></div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="results-screen" class="card">
+            <h2>Resultados del Test Vocacional</h2>
+            <p style="margin-bottom: 20px;">Basado en las respuestas seleccionadas, el sistema ha generado tu perfil vocacional y las carreras recomendadas.</p>
+
+            <h3 style="margin-bottom: 15px; color: var(--icfes-blue);">Top 3 Carreras Recomendadas:</h3>
+            <div id="careers-container"></div>
+
+            <button class="btn btn-success" style="margin-top: 20px;" onclick="exportToTxt()">Descargar Informe Completo (.txt)</button>
+        </div>
+    </main>
+
+    <script>
+        // Banco de Preguntas basado estrictamente en el documento ingresado
+        const questions = [
+            // MODULO 1: Modalidad, Impacto y Ritmo
+            { id: 1, module: "Módulo 1: Modalidad y Geografía", text: "La vista desde tu 'oficina': Si pudieras elegir tu ventana ideal para trabajar 8 horas al día, ¿cuál prefieres?", options: [
+                { text: "A) Las montañas y calles empedradas de un Pueblo Patrimonio.", cat: "AGRO" },
+                { text: "B) El skyline de un hub de innovación con coworkings.", cat: "TECH" },
+                { text: "C) La selva, el río o cultivos extensivos, con botas puestas.", cat: "SOC" }
+            ]},
+            { id: 2, module: "Módulo 1: Modalidad y Geografía", text: "El dilema de la conectividad: Estás en un pueblo, pero el internet cae. ¿Cómo te sientes?", options: [
+                { text: "A) Frustrado; prefiero vivir en la ciudad con fibra óptica.", cat: "TECH" },
+                { text: "B) Tranquilo; tengo plan de datos y gestiono la desconexión.", cat: "AGRO" }
+            ]},
+            { id: 3, module: "Módulo 1: Modalidad y Geografía", text: "Tu red social y ocio: Después de las 6:00 p.m., ¿qué prefieres hacer?", options: [
+                { text: "A) Ir a un meetup de tecnología o concierto indie.", cat: "TECH" },
+                { text: "B) Caminar por la plaza y disfrutar la tranquilidad del pueblo.", cat: "AGRO" },
+                { text: "C) Compartir con la comunidad local escuchando sus necesidades.", cat: "SOC" }
+            ]},
+            { id: 4, module: "Módulo 1: Modalidad y Geografía", text: "La logística del día a día: ¿Cómo prefieres resolver tus trámites básicos?", options: [
+                { text: "A) Todo a menos de 15 minutos en carro o transporte masivo.", cat: "TECH" },
+                { text: "B) Pedir por apps y hacer viajes mensuales a la ciudad.", cat: "CREA" },
+                { text: "C) Hacer parte de redes comunitarias donde nos ayudamos.", cat: "SOC" }
+            ]},
+            { id: 5, module: "Módulo 1: Modalidad y Geografía", text: "El tipo de colaboración: Tu equipo está disperso. ¿Cómo prefieres trabajar?", options: [
+                { text: "A) 100% asíncrono: cada uno en su casa/pueblo.", cat: "TECH" },
+                { text: "B) Presencial diario: me encanta la energía de la oficina.", cat: "CREA" },
+                { text: "C) Híbrido de campo: semanas en territorio y semanas sistematizando.", cat: "SOC" }
+            ]},
+            { id: 6, module: "Módulo 1: Modalidad y Geografía", text: "Tolerancia a la incomodidad física en el trabajo ideal:", options: [
+                { text: "A) Cero. Clima controlado, silla ergonómica.", cat: "TECH" },
+                { text: "B) Bajo/Medio. Caminar pero dormir en cama cómoda.", cat: "CREA" },
+                { text: "C) Alto. Dormir en hamaca, lluvia, sol o viajar en chiva/canoa.", cat: "AGRO" }
+            ]},
+            { id: 7, module: "Módulo 1: Modalidad y Geografía", text: "Inglés y globalización: ¿Qué rol juega en tu entorno ideal?", options: [
+                { text: "A) Vital. Trabajo para empresas internacionales ganando en dólares.", cat: "TECH" },
+                { text: "B) Importante. Multinacionales en grandes ciudades.", cat: "CREA" },
+                { text: "C) Secundario. Trabajo directo con comunidades locales o Estado.", cat: "SOC" }
+            ]},
+            { id: 8, module: "Módulo 1: Modalidad y Geografía", text: "Costo de vida vs. Ingresos: ¿Qué ecuación prefieres?", options: [
+                { text: "A) Ganar en dólares pero gastar en ciudad costosa.", cat: "TECH" },
+                { text: "B) Ganar en dólares/euros y vivir en un pueblo colombiano ahorrando.", cat: "AGRO" },
+                { text: "C) Salario justo en pesos integrados en la economía local.", cat: "SOC" }
+            ]},
+            { id: 9, module: "Módulo 1: Modalidad y Geografía", text: "Movilidad y transporte en tu día a día:", options: [
+                { text: "A) En bicicleta, patinete o transporte público masivo.", cat: "CREA" },
+                { text: "B) Caminando; todo queda cerca en mi pueblo.", cat: "AGRO" },
+                { text: "C) En moto, lancha o 4x4 por vías destapadas.", cat: "SOC" }
+            ]},
+            { id: 10, module: "Módulo 1: Modalidad y Geografía", text: "Tu 'Norte' Geográfico: Si te ofrecen el mismo salario, ¿dónde firmas?", options: [
+                { text: "A) Rascacielos en el centro financiero de Bogotá/Medellín.", cat: "TECH" },
+                { text: "B) Casa de bahareque adaptada en el Eje Cafetero/Costa.", cat: "CREA" },
+                { text: "C) Base de operaciones en Llanos, Amazonía o Pacífico.", cat: "AGRO" }
+            ]},
+            { id: 11, module: "Módulo 1: Impacto vs Rentabilidad", text: "La Oferta Dilema: ¿Programar criptomonedas ($15M) o trabajar en ONG de internet rural ($4M)?", options: [
+                { text: "A) Opción A: Prioridad financiera ($15M).", cat: "TECH" },
+                { text: "B) Opción B: Prioridad social y propósito ($4M).", cat: "SOC" }
+            ]},
+            { id: 12, module: "Módulo 1: Impacto vs Rentabilidad", text: "Umbral de la venta: ¿Trabajarías para una empresa altamente contaminante por un sueldo alto?", options: [
+                { text: "A) Sí, la estabilidad económica familiar está primero.", cat: "TECH" },
+                { text: "B) No, mis límites éticos e impacto ambiental son intransigibles.", cat: "AGRO" }
+            ]},
+            { id: 13, module: "Módulo 1: Impacto vs Rentabilidad", text: "Fuga de Cerebros vs. Retención: ¿Qué consideras más adecuado?", options: [
+                { text: "A) Usar mi talento en Colombia ganando menos pero transformando.", cat: "SOC" },
+                { text: "B) Ir al exterior, ganar en divisa fuerte y enviar remesas.", cat: "TECH" }
+            ]},
+            { id: 14, module: "Módulo 1: Impacto vs Rentabilidad", text: "Escala de Impacto: ¿Qué proyecto te atrae más?", options: [
+                { text: "A) App para 10 millones de personas en Asia para entretenerse.", cat: "CREA" },
+                { text: "B) Sistema de purificación de agua para 10,000 personas en Chocó.", cat: "AGRO" }
+            ]},
+            { id: 15, module: "Módulo 1: Impacto vs Rentabilidad", text: "El Greenwashing: Te piden lanzar campaña engañosa sobre ecología en tu empresa.", options: [
+                { text: "A) Lanzo la campaña, priorizo conservar mi empleo y bono.", cat: "TECH" },
+                { text: "B) Renuncio o me niego por principios de integridad.", cat: "SOC" }
+            ]},
+            { id: 16, module: "Módulo 1: Impacto vs Rentabilidad", text: "¿Endeudarte para financiar una startup de energía solar rural?", options: [
+                { text: "A) Sí, asumo el riesgo por una causa con impacto.", cat: "AGRO" },
+                { text: "B) No, prefiero no comprometer la estabilidad económica.", cat: "TECH" }
+            ]},
+            { id: 17, module: "Módulo 1: Impacto vs Rentabilidad", text: "Definición de Éxito en 2035:", options: [
+                { text: "A) Libertad financiera, inversiones y viajes.", cat: "TECH" },
+                { text: "B) Reconocimiento comunitario por haber transformado un territorio.", cat: "SOC" }
+            ]},
+            { id: 18, module: "Módulo 1: Impacto vs Rentabilidad", text: "Necesidad de Salario Emocional:", options: [
+                { text: "A) Alta. Necesito ver que mi trabajo ayuda a otros.", cat: "SOC" },
+                { text: "B) Baja. Trabajo por compensación económica clara.", cat: "TECH" }
+            ]},
+            { id: 19, module: "Módulo 1: Impacto vs Rentabilidad", text: "Innovación Frugal vs. Alta Tecnología: ¿Qué te emociona más?", options: [
+                { text: "A) Robot quirúrgico de última generación para metrópolis.", cat: "TECH" },
+                { text: "B) Prótesis económica 3D para víctimas de minas en zonas rurales.", cat: "AGRO" }
+            ]},
+            { id: 20, module: "Módulo 1: Impacto vs Rentabilidad", text: "El Legado: ¿Qué frase prefieres en tu memoria?", options: [
+                { text: "A) 'Fue un visionario que construyó un imperio económico'.", cat: "TECH" },
+                { text: "B) 'Fue un defensor incansable que dejó el territorio más justo y limpio'.", cat: "SOC" }
+            ]},
+            { id: 21, module: "Módulo 1: Ritmo de Vida", text: "Día de pago preferido:", options: [
+                { text: "A) Salario fijo y prestaciones puntuales siempre.", cat: "TECH" },
+                { text: "B) Facturar por proyectos o comisión (ingresos fluctuantes).", cat: "CREA" }
+            ]},
+            { id: 22, module: "Módulo 1: Ritmo de Vida", text: "Tolerancia a la burocracia para hacer compras de trabajo:", options: [
+                { text: "A) Llenar formularios y seguir protocolos institucionales.", cat: "SOC" },
+                { text: "B) Comprar rápido en web y pedir reembolso.", cat: "TECH" }
+            ]},
+            { id: 23, module: "Módulo 1: Ritmo de Vida", text: "Manejo de un error costoso en el trabajo:", options: [
+                { text: "A) Estar en multinacional con seguros y respaldo legal.", cat: "TECH" },
+                { text: "B) En startup propia donde aprendo y respondo rápido.", cat: "CREA" }
+            ]},
+            { id: 24, module: "Módulo 1: Ritmo de Vida", text: "Vacaciones y descanso:", options: [
+                { text: "A) 15 días hábiles pagados al año con desconexión total.", cat: "SOC" },
+                { text: "B) Sin días fijos, decido cuándo parar según proyectos.", cat: "CREA" }
+            ]},
+            { id: 25, module: "Módulo 1: Ritmo de Vida", text: "Crecimiento profesional ideal:", options: [
+                { text: "A) Ruta clara y predecible: analista, coordinador, gerente.", cat: "TECH" },
+                { text: "B) Crear mi propia división o renunciar para emprender.", cat: "CREA" }
+            ]},
+            { id: 26, module: "Módulo 1: Ritmo de Vida", text: "Tamaño de equipo preferido:", options: [
+                { text: "A) Grande (500 personas) con rol hyper-específico.", cat: "TECH" },
+                { text: "B) Pequeño (5 personas) donde todos hacen de todo.", cat: "CREA" }
+            ]},
+            { id: 27, module: "Módulo 1: Ritmo de Vida", text: "Beneficios vs. Libertad:", options: [
+                { text: "A) EPS prepagada, gimnasio y fondo de empleados.", cat: "SOC" },
+                { text: "B) Libertad total de horario y ubicación.", cat: "CREA" }
+            ]},
+            { id: 28, module: "Módulo 1: Ritmo de Vida", text: "Toma de decisiones en el equipo:", options: [
+                { text: "A) Jerárquica basada en directores y datos.", cat: "TECH" },
+                { text: "B) Horizontal donde se votan las mejores ideas sin importar el cargo.", cat: "CREA" }
+            ]},
+            { id: 29, module: "Módulo 1: Ritmo de Vida", text: "Sentimiento el domingo en la noche:", options: [
+                { text: "A) Tranquilidad por rutina y estabilidad.", cat: "SOC" },
+                { text: "B) Adrenalina por los nuevos retos e incertidumbre de la semana.", cat: "CREA" }
+            ]},
+            { id: 30, module: "Módulo 1: Ritmo de Vida", text: "Tu Martes Ideal:", options: [
+                { text: "A) Horario corporativo estructurado de 8:30 a 5:30.", cat: "TECH" },
+                { text: "B) Trabajo flexible, pausas creativas e itinerante.", cat: "CREA" }
+            ]},
+
+            // MODULO 2: Habilidades del Siglo XXI y Resiliencia
+            { id: 31, module: "Módulo 2: Colaboración con IA", text: "Prompt Ciego: La IA da un resumen genérico sobre turismo. ¿Cómo lo afinas?", options: [
+                { text: "A) Contextualizo especificando comunidad, cultura afro y estrategias territoriales.", cat: "SOC" },
+                { text: "B) Pido un código técnico en Python para procesar la lista.", cat: "TECH" }
+            ]},
+            { id: 32, module: "Módulo 2: Colaboración con IA", text: "Detector de Alucinaciones: La IA afirma un dato dudoso sobre exportaciones. Primer paso:", options: [
+                { text: "A) Verificar con fuentes oficiales (DANE, Ministerios) antes de difundir.", cat: "TECH" },
+                { text: "B) Aceptar el dato si la redacción es convincente.", cat: "CREA" }
+            ]},
+            { id: 33, module: "Módulo 2: Colaboración con IA", text: "Sesgo Algorítmico: La IA descarta candidatos de ciudades intermedias.", options: [
+                { text: "A) Reconfigurar el prompt removiendo variables geográficas e inyectando diversidad.", cat: "SOC" },
+                { text: "B) Dejar de usar la IA y hacerlo manualmente.", cat: "AGRO" }
+            ]},
+            { id: 34, module: "Módulo 2: Colaboración con IA", text: "Síntesis de Crisis: Recibes 50 correos con reclamos. Acción con IA:", options: [
+                { text: "A) Estructurar prompt para clasificar en 3 categorías de riesgo y redactar respuesta empática.", cat: "TECH" },
+                { text: "B) Responder uno por uno de forma manual.", cat: "SOC" }
+            ]},
+            { id: 35, module: "Módulo 2: Colaboración con IA", text: "El Toque Humano: El texto de IA sobre el río Magdalena suena robótico.", options: [
+                { text: "A) Agregar modismos, historia oral local y sensibilidad cultural.", cat: "CREA" },
+                { text: "B) Cambiar solo el formato de texto.", cat: "TECH" }
+            ]},
+            { id: 36, module: "Módulo 2: Colaboración con IA", text: "Privacidad de Datos: Subirás notas de un colegio a un chat de IA.", options: [
+                { text: "A) Anonimizar totalmente nombres, identificaciones e instituciones por Ley de Datos.", cat: "TECH" },
+                { text: "B) Subir el archivo completo tal cual.", cat: "CREA" }
+            ]},
+            { id: 37, module: "Módulo 2: Colaboración con IA", text: "Iteración Creativa: La IA te da ideas clichés sobre reciclaje.", options: [
+                { text: "A) Cambiar de rol a la IA ('Actúa como un líder ambiental juvenil') y usar restricciones.", cat: "CREA" },
+                { text: "B) Repetir el mismo prompt varias veces.", cat: "TECH" }
+            ]},
+            { id: 38, module: "Módulo 2: Colaboración con IA", text: "Selección de Herramienta para mapear pobreza urbana:", options: [
+                { text: "A) Herramientas de análisis de datos y procesamiento geoespacial.", cat: "TECH" },
+                { text: "B) Generador de imágenes artísticas.", cat: "CREA" }
+            ]},
+            { id: 39, module: "Módulo 2: Colaboración con IA", text: "Dilema de Plagio: Un ensayo resulta 90% generado por IA.", options: [
+                { text: "A) Dialogar sobre la diferencia entre co-creación ética y plagio de pensamiento.", cat: "SOC" },
+                { text: "B) Ignorar la situación.", cat: "CREA" }
+            ]},
+            { id: 40, module: "Módulo 2: Colaboración con IA", text: "El Abogado del Diablo: IA da un plan perfecto para autos eléctricos.", options: [
+                { text: "A) Pedir explícitamente a la IA identificar 3 fallas de infraestructura local y riesgos.", cat: "TECH" },
+                { text: "B) Ejecutar el plan directamente.", cat: "AGRO" }
+            ]},
+            // 41-70 en Modulo 2 (Adaptabilidad, Inteligencia Emocional, Sistémico)
+            { id: 41, module: "Módulo 2: Resiliencia", text: "El Fallo en Vivo: Tu demo de Realidad Virtual se congela ante jurados.", options: [
+                { text: "A) Mantener la calma, explicar la arquitectura del sistema verbalmente y continuar.", cat: "TECH" },
+                { text: "B) Paralizarse o disculparse reiteradamente.", cat: "SOC" }
+            ]},
+            { id: 42, module: "Módulo 2: Resiliencia", text: "Cambio de Reglas: Se prohíbe el modelo de tu app por nuevas leyes.", options: [
+                { text: "A) Evaluar pivotar el modelo de negocio hacia un nicho permitido.", cat: "CREA" },
+                { text: "B) Abandonar el proyecto.", cat: "SOC" }
+            ]},
+            { id: 43, module: "Módulo 2: Resiliencia", text: "Recursos Recortados: Presupuesto recortado al 50% antes del evento.", options: [
+                { text: "A) Priorizar las actividades esenciales de mayor impacto y renegociar.", cat: "SOC" },
+                { text: "B) Cancelar el evento por completo.", cat: "TECH" }
+            ]},
+            { id: 44, module: "Módulo 2: Resiliencia", text: "Obsolescencia Rápida: Tu lenguaje de programación aprendido queda automatizado por IA.", options: [
+                { text: "A) Reenfocarme en arquitectura, resolución de problemas y lógica superior.", cat: "TECH" },
+                { text: "B) Cambiar de carrera totalmente.", cat: "CREA" }
+            ]},
+            { id: 45, module: "Módulo 2: Resiliencia", text: "Cliente Furioso insulta por un malentendido propio.", options: [
+                { text: "A) Escuchar con empatía, mantener la firmeza respetuosa y enfocar en soluciones.", cat: "SOC" },
+                { text: "B) Engancharse en una discusión verbal.", cat: "CREA" }
+            ]},
+            { id: 46, module: "Módulo 2: Resiliencia", text: "Cambio de Equipo: Te pasan a un grupo con líder estricto.", options: [
+                { text: "A) Adaptarme con humildad, comprender la dinámica y aportar valor de forma proactiva.", cat: "SOC" },
+                { text: "B) Generar confrontación por el liderazgo.", cat: "TECH" }
+            ]},
+            { id: 47, module: "Módulo 2: Resiliencia", text: "Error Costoso: Por tu descuido se pierde un contrato.", options: [
+                { text: "A) Asumir la culpa directamente, presentar plan de contingencia y protocolo futuro.", cat: "TECH" },
+                { text: "B) Ocultar la causa o culpar a un tercero.", cat: "CREA" }
+            ]},
+            { id: 48, module: "Módulo 2: Resiliencia", text: "Sobrecarga de Éxito: Tu emprendimiento viraliza y excede tu capacidad.", options: [
+                { text: "A) Transparentar tiempos con clientes, priorizar entregas y pedir apoyo logístico.", cat: "CREA" },
+                { text: "B) Ignorar los mensajes de reclamo.", cat: "SOC" }
+            ]},
+            { id: 49, module: "Módulo 2: Resiliencia", text: "Feedback Destructivo sobre tu idea de negocio:", options: [
+                { text: "A) Filtrar objetivamente qué sirve para mejorar la propuesta y desechar lo destructivo.", cat: "CREA" },
+                { text: "B) Desanimarse y desechar la idea completamente.", cat: "SOC" }
+            ]},
+            { id: 50, module: "Módulo 2: Resiliencia", text: "El Plan B Falla: Trabajar y estudiar resulta extenuante.", options: [
+                { text: "A) Reestructurar horarios, expectativas y negociar condiciones antes de renunciar.", cat: "SOC" },
+                { text: "B) Abandonar ambas metas de inmediato.", cat: "TECH" }
+            ]},
+            { id: 51, module: "Módulo 2: Inteligencia Emocional", text: "Malentendido Digital por texto seco de un colega peruano.", options: [
+                { text: "A) Asumir buena fe, pedir una llamada breve y aclarar puntos técnicos.", cat: "SOC" },
+                { text: "B) Tomarlo como ataque personal y responder agresivamente.", cat: "CREA" }
+            ]},
+            { id: 52, module: "Módulo 2: Inteligencia Emocional", text: "Fatiga de Cámara: Colega brillante no prende cámara ni habla en reuniones.", options: [
+                { text: "A) Contactarlo por privado con empatía para entender su estilo sin presionar.", cat: "SOC" },
+                { text: "B) Reportarlo por falta de compromiso.", cat: "TECH" }
+            ]},
+            { id: 53, module: "Módulo 2: Inteligencia Emocional", text: "Choque de Tiempos con comunidad indígena del Cauca:", options: [
+                { text: "A) Mediador cultural: equilibrar tiempos de comunidad con entregables corporativos.", cat: "SOC" },
+                { text: "B) Imponer las fechas límites inflexibles de la capital.", cat: "TECH" }
+            ]},
+            { id: 54, module: "Módulo 2: Inteligencia Emocional", text: "El Roba-Créditos presenta tu idea en público como suya.", options: [
+                { text: "A) Complementar la idea en vivo con detalles y hablar en privado después.", cat: "SOC" },
+                { text: "B) Interrumpir y acusarlo abiertamente de plagio.", cat: "CREA" }
+            ]},
+            { id: 55, module: "Módulo 2: Inteligencia Emocional", text: "Onboarding Inclusivo para integrante de provincia intimidado:", options: [
+                { text: "A) Asignarle un mentor, validar sus aportes y generar espacio seguro.", cat: "SOC" },
+                { text: "B) Exigirle que se adapte al ritmo del equipo por su cuenta.", cat: "TECH" }
+            ]},
+            { id: 56, module: "Módulo 2: Inteligencia Emocional", text: "Conflicto Asíncrono pasivo-agresivo en documentos compartidos.", options: [
+                { text: "A) Detener los comentarios escritos y convocar a llamada de conciliación.", cat: "SOC" },
+                { text: "B) Borrar los comentarios sin avisar.", cat: "CREA" }
+            ]},
+            { id: 57, module: "Módulo 2: Inteligencia Emocional", text: "Crisis Personal de compañero (depresión severa):", options: [
+                { text: "A) Brindar apoyo humano, articular con el equipo para cubrir tareas y sugerir ayuda.", cat: "SOC" },
+                { text: "B) Exigirle cumplimiento de sus tareas obligatorias.", cat: "TECH" }
+            ]},
+            { id: 58, module: "Módulo 2: Inteligencia Emocional", text: "Barrera del Idioma con proveedor internacional:", options: [
+                { text: "A) Implementar diagramas visuales, resúmenes escritos y lenguaje claro.", cat: "TECH" },
+                { text: "B) Hablar más fuerte en español.", cat: "CREA" }
+            ]},
+            { id: 59, module: "Módulo 2: Inteligencia Emocional", text: "Feedback a un Amigo cuyo trabajo fue de baja calidad:", options: [
+                { text: "A) Dar retroalimentación objetiva enfocada en el trabajo sin dañar la amistad.", cat: "SOC" },
+                { text: "B) Aprobar el trabajo de mala calidad para no incomodarlo.", cat: "CREA" }
+            ]},
+            { id: 60, module: "Módulo 2: Inteligencia Emocional", text: "Agotamiento del Equipo por sobretrabajo:", options: [
+                { text: "A) Proponer espacio de pausa activa, escuchar preocupaciones y ajustar cargas.", cat: "SOC" },
+                { text: "B) Exigir mayor velocidad de entrega.", cat: "TECH" }
+            ]},
+            { id: 61, module: "Módulo 2: Pensamiento Sistémico", text: "Efectos de Movilidad Eléctrica masiva:", options: [
+                { text: "A) Aumento de demanda en red eléctrica y reto ambiental por desecho de baterías.", cat: "AGRO" },
+                { text: "B) Cero impacto secundario.", cat: "TECH" }
+            ]},
+            { id: 62, module: "Módulo 2: Pensamiento Sistémico", text: "Efecto TikTok en turismo de un pueblo patrimonio:", options: [
+                { text: "A) Gentrificación, sobrepresión de servicios e impacto ambiental en el territorio.", cat: "SOC" },
+                { text: "B) Enriquecimiento automático de todos los habitantes.", cat: "CREA" }
+            ]},
+            { id: 63, module: "Módulo 2: Pensamiento Sistémico", text: "La Paradoja del Litio para la transición energética:", options: [
+                { text: "A) Integración de tecnología de extracción limpia con consulta a comunidades.", cat: "AGRO" },
+                { text: "B) Extraer masivamente sin importar el agua.", cat: "TECH" }
+            ]},
+            { id: 64, module: "Módulo 2: Pensamiento Sistémico", text: "Automatización Agrícola en el campo boyacense:", options: [
+                { text: "A) Diseñar plan de capacitación en tecnologías para la mano de obra local.", cat: "AGRO" },
+                { text: "B) Reemplazar a todos los trabajadores sin alternativa.", cat: "TECH" }
+            ]},
+            { id: 65, module: "Módulo 2: Pensamiento Sistémico", text: "Gentrificación Digital por llegada de nómadas globales:", options: [
+                { text: "A) Implementar políticas de regulación de arriendos y protección cultural.", cat: "SOC" },
+                { text: "B) Dejar que el mercado actúe libremente.", cat: "CREA" }
+            ]},
+            { id: 66, module: "Módulo 2: Pensamiento Sistémico", text: "Fin del Bono de Reforestación a campesinos en 3 años:", options: [
+                { text: "A) Crear cadenas sostenibles (ecoturismo, productos forestales no maderables).", cat: "AGRO" },
+                { text: "B) Volver a la tala de árboles.", cat: "SOC" }
+            ]},
+            { id: 67, module: "Módulo 2: Pensamiento Sistémico", text: "Educación 100% impartida por IA:", options: [
+                { text: "A) Riesgo de pérdida de habilidades sociales; requiere proyectos comunitarios presenciales.", cat: "SOC" },
+                { text: "B) Sistema perfecto sin falencias.", cat: "TECH" }
+            ]},
+            { id: 68, module: "Módulo 2: Pensamiento Sistémico", text: "Prohibición de Apps de Domicilio:", options: [
+                { text: "A) Crear cooperativas digitales con protección social para repartidores.", cat: "SOC" },
+                { text: "B) Volver al teléfono fijo sin tecnología.", cat: "CREA" }
+            ]},
+            { id: 69, module: "Módulo 2: Pensamiento Sistémico", text: "Escasez Hídrica en el Caribe y economía informal:", options: [
+                { text: "A) Crear red comunitaria de suministro priorizando pequeños comerciantes e higiene.", cat: "SOC" },
+                { text: "B) Vender agua embotellada a precios elevados.", cat: "TECH" }
+            ]},
+            { id: 70, module: "Módulo 2: Pensamiento Sistémico", text: "Basura Electrónica e importación tecnológica:", options: [
+                { text: "A) Diseñar industria de economía circular y minería urbana de componentes.", cat: "AGRO" },
+                { text: "B) Arrojar los componentes en rellenos sanitarios.", cat: "TECH" }
+            ]},
+
+            // MODULO 3: Áreas Vocacionales Específicas
+            { id: 71, module: "Módulo 3: Bioeconomía y Territorio", text: "¿Qué tanto te atrae trabajar al aire libre, en fincas, selvas o parques naturales?", options: [
+                { text: "A) Me apasiona enormemente el trabajo de campo y la naturaleza.", cat: "AGRO" },
+                { text: "B) Prefiero los entornos urbanos y de oficina.", cat: "TECH" }
+            ]},
+            { id: 72, module: "Módulo 3: Bioeconomía y Territorio", text: "Interés en biotecnología y genética para cultivos ante el cambio climático:", options: [
+                { text: "A) Muy interesado en la ciencia biológica aplicada.", cat: "AGRO" },
+                { text: "B) Poco interés en temas agro/biológicos.", cat: "CREA" }
+            ]},
+            { id: 73, module: "Módulo 3: Bioeconomía y Territorio", text: "Integrar saberes ancestrales de comunidades con ciencia moderna:", options: [
+                { text: "A) Fundamental para el desarrollo de soluciones sostenibles.", cat: "AGRO" },
+                { text: "B) Prefiero guiarme únicamente por la tecnología occidental.", cat: "TECH" }
+            ]},
+            { id: 74, module: "Módulo 3: Bioeconomía y Territorio", text: "Disposición a vivir en regiones apartadas (Amazonía, Orinoquía, Pacífico):", options: [
+                { text: "A) Totalmente dispuesto si el impacto del proyecto lo vale.", cat: "AGRO" },
+                { text: "B) No, me mantengo en grandes metrópolis.", cat: "TECH" }
+            ]},
+            { id: 75, module: "Módulo 3: Bioeconomía y Territorio", text: "Motivación principal entre biotecnología vegetal vs logística de exportación:", options: [
+                { text: "A) Descubrir moléculas y soluciones naturales sustentables.", cat: "AGRO" },
+                { text: "B) Optimización de cadenas de suministro comerciales.", cat: "TECH" }
+            ]},
+            { id: 76, module: "Módulo 3: Bioeconomía y Territorio", text: "Plaga en cultivo de aguacate en Antioquia. ¿Qué prefieres?", options: [
+                { text: "A) Volar drones con sensores multiespectrales.", cat: "TECH" },
+                { text: "B) Secuenciar el ADN de la plaga para crear biocontrolador natural.", cat: "AGRO" },
+                { text: "C) Diseñar modelo de negocio asociativo para campesinos.", cat: "SOC" }
+            ]},
+            { id: 77, module: "Módulo 3: Bioeconomía y Territorio", text: "Escasez hídrica en La Guajira. ¿En qué enfocarías tu esfuerzo?", options: [
+                { text: "A) Diseñar sistemas de captación de agua e ingeniería de riego.", cat: "AGRO" },
+                { text: "B) Trabajar con la comunidad Wayúu para gestión comunitaria justa.", cat: "SOC" }
+            ]},
+            { id: 78, module: "Módulo 3: Bioeconomía y Territorio", text: "Excedente de fruta nativa amazónica:", options: [
+                { text: "A) Extraer principios activos para cosmética/superalimentos.", cat: "AGRO" },
+                { text: "B) Crear marca de comercio justo con mujeres recolectoras.", cat: "SOC" }
+            ]},
+            { id: 79, module: "Módulo 3: Bioeconomía y Territorio", text: "Fauna y flora fascinante:", options: [
+                { text: "A) Mapear deforestación con satélites e IA.", cat: "TECH" },
+                { text: "B) Estudiar biología de campo y especies endémicas.", cat: "AGRO" }
+            ]},
+            { id: 80, module: "Módulo 3: Bioeconomía y Territorio", text: "Tu legado esperado:", options: [
+                { text: "A) 'Hacer de Colombia la potencia alimentaria limpia del mundo'.", cat: "AGRO" },
+                { text: "B) 'Convertir la biodiversidad en fuente de biotecnología mundial'.", cat: "AGRO" }
+            ]},
+            { id: 81, module: "Módulo 3: Tecnología y Sociedad", text: "¿Qué tanto disfrutas resolver acertijos lógicos y patrones matemáticos?", options: [
+                { text: "A) Me encanta encontrar la lógica detrás de los problemas.", cat: "TECH" },
+                { text: "B) Prefiero actividades creativas o de contacto social.", cat: "CREA" }
+            ]},
+            { id: 82, module: "Módulo 3: Tecnología y Sociedad", text: "Frustración ante trámites burocráticos no digitalizados:", options: [
+                { text: "A) Alta. Deseo automatizar y digitalizar procesos.", cat: "TECH" },
+                { text: "B) Baja/Indiferente.", cat: "SOC" }
+            ]},
+            { id: 83, module: "Módulo 3: Tecnología y Sociedad", text: "Interés en entrenar Inteligencia Artificial sin sesgos:", options: [
+                { text: "A) Fascinado por el funcionamiento interno de la IA.", cat: "TECH" },
+                { text: "B) Solo me interesa usar la IA como usuario final.", cat: "CREA" }
+            ]},
+            { id: 84, module: "Módulo 3: Tecnología y Sociedad", text: "Aprendizaje autodidacta tecnológico (tutoriales, GitHub, foros):", options: [
+                { text: "A) Muy cómodo aprendiendo tecnología por mi cuenta.", cat: "TECH" },
+                { text: "B) Prefiero aprendizaje presencial y guiado.", cat: "SOC" }
+            ]},
+            { id: 85, module: "Módulo 3: Tecnología y Sociedad", text: "Preocupación por ciberseguridad y privacidad de datos:", options: [
+                { text: "A) Muy alta; me atrae la protección de sistemas digitales.", cat: "TECH" },
+                { text: "B) Moderada/Baja.", cat: "CREA" }
+            ]},
+            { id: 86, module: "Módulo 3: Tecnología y Sociedad", text: "Tráfico en metrópolis: ¿Cómo aportarías?", options: [
+                { text: "A) Algoritmo de IA para semáforos inteligente en tiempo real.", cat: "TECH" },
+                { text: "B) App gamificada para incentivar el transporte público.", cat: "CREA" },
+                { text: "C) Reforma de políticas públicas de movilidad urbana.", cat: "SOC" }
+            ]},
+            { id: 87, module: "Módulo 3: Tecnología y Sociedad", text: "Brecha digital en colegio rural sin internet estable:", options: [
+                { text: "A) Diseñar servidor e intranet local auto-actualizable.", cat: "TECH" },
+                { text: "B) Gestionar conectividad satelital e infraestructura.", cat: "SOC" }
+            ]},
+            { id: 88, module: "Módulo 3: Tecnología y Sociedad", text: "Ataque de Ransomware a un hospital:", options: [
+                { text: "A) Hackeo ético y ciberseguridad preventiva.", cat: "TECH" },
+                { text: "B) Arquitectura de nube y restauración de bases de datos.", cat: "TECH" }
+            ]},
+            { id: 89, module: "Módulo 3: Tecnología y Sociedad", text: "Impacto de la IA en tu futuro trabajo:", options: [
+                { text: "A) Ser el profesional que crea y optimiza modelos de IA.", cat: "TECH" },
+                { text: "B) Usar la IA para potenciar mi liderazgo y estrategia.", cat: "CREA" }
+            ]},
+            { id: 90, module: "Módulo 3: Tecnología y Sociedad", text: "Tu entorno ideal en 5 años:", options: [
+                { text: "A) Startup tecnológica global con desarrollo de software.", cat: "TECH" },
+                { text: "B) Liderando transformación digital pública en MinTIC.", cat: "SOC" }
+            ]},
+            { id: 91, module: "Módulo 3: Economía Creativa", text: "¿Qué tanto disfrutas contar historias (videos, diseño, escritura)?", options: [
+                { text: "A) Me apasiona el storytelling y la producción creativa.", cat: "CREA" },
+                { text: "B) Prefiero datos duros e ingeniería.", cat: "TECH" }
+            ]},
+            { id: 92, module: "Módulo 3: Economía Creativa", text: "Atracción por la estética visual, cine, videojuegos o Realidad Virtual:", options: [
+                { text: "A) Alta fascinación por el arte digital y narrativas visuales.", cat: "CREA" },
+                { text: "B) Bajo interés en temas de diseño.", cat: "AGRO" }
+            ]},
+            { id: 93, module: "Módulo 3: Economía Creativa", text: "Atención al detalle en empaques, diseño UI/UX y tiendas:", options: [
+                { text: "A) Constantemente analizo la experiencia estética y de usuario.", cat: "CREA" },
+                { text: "B) Me enfoco en la utilidad práctica únicamente.", cat: "TECH" }
+            ]},
+            { id: 94, module: "Módulo 3: Economía Creativa", text: "Interés por tendencias en redes sociales y viralidad:", options: [
+                { text: "A) Me atrae entender la psicología de audiencias y redes.", cat: "CREA" },
+                { text: "B) Indiferente a las redes sociales.", cat: "AGRO" }
+            ]},
+            { id: 95, module: "Módulo 3: Economía Creativa", text: "Preferencia por proyectos abiertos sin solución única:", options: [
+                { text: "A) Prefiero la libertad creativa donde hay múltiples respuestas.", cat: "CREA" },
+                { text: "B) Prefiero problemas lógicos con una sola respuesta exacta.", cat: "TECH" }
+            ]},
+            { id: 96, module: "Módulo 3: Economía Creativa", text: "Atraer turismo sostenible en San Andrés:", options: [
+                { text: "A) Experiencia en Realidad Virtual inmersiva (VR).", cat: "CREA" },
+                { text: "B) Campaña transmedia, podcasts y relatos locales.", cat: "CREA" }
+            ]},
+            { id: 97, module: "Módulo 3: Economía Creativa", text: "Lanzamiento de álbum musical internacional:", options: [
+                { text: "A) Diseñar la identidad visual, escenografía y vestuario.", cat: "CREA" },
+                { text: "B) Marketing digital y analítica de datos en Spotify/YouTube.", cat: "CREA" }
+            ]},
+            { id: 98, module: "Módulo 3: Economía Creativa", text: "Promoción de parque arqueológico de San Agustín:", options: [
+                { text: "A) Crear un videojuego interactivo de exploración.", cat: "CREA" },
+                { text: "B) Documental interactivo de producción audiovisual.", cat: "CREA" }
+            ]},
+            { id: 99, module: "Módulo 3: Economía Creativa", text: "Marca de Moda Sostenible:", options: [
+                { text: "A) Diseño textil con materiales reciclados y tintes naturales.", cat: "CREA" },
+                { text: "B) Plataforma digital de economía circular e intercambio.", cat: "TECH" }
+            ]},
+            { id: 100, module: "Módulo 3: Economía Creativa", text: "Tu superpoder principal:", options: [
+                { text: "A) Materializar conceptos e ideas en productos visuales/estéticos.", cat: "CREA" },
+                { text: "B) Conectar con emociones de personas a través de mensajes.", cat: "SOC" }
+            ]}
+        ];
+
+        // Mapeo de carreras por perfil vocacional
+        const careerCatalog = {
+            AGRO: [
+                { name: "Ingeniería Agronómica / Agrotech", desc: "Especialista en modernización del campo, uso de drones, sensores y cultivos sostenibles ante el cambio climático." },
+                { name: "Biotecnología & Biología Ambiental", desc: "Investigación de biodiversidad, desarrollo de biocontroladores y aprovechamiento de moléculas naturales." },
+                { name: "Administración de Empresas Agropecuarias", desc: "Gestión de modelos asociativos, logística y exportación de productos del campo colombiano." }
+            ],
+            TECH: [
+                { name: "Ingeniería de Software / Ciencia de Datos / IA", desc: "Diseño de algoritmos, entrenamiento de modelos inteligentes y solución de problemas complejos con código." },
+                { name: "Ciberseguridad & Infraestructura Cloud", desc: "Protección de datos institucionales, hackeo ético y mantenimiento de redes informáticas globales." },
+                { name: "Ingeniería Mecatrónica & Robótica", desc: "Desarrollo de automatización industrial, hardware avanzado y sistemas inteligentes." }
+            ],
+            CREA: [
+                { name: "Diseño interactivo, UX/UI & Multimedia", desc: "Creación de experiencias digitales centradas en el usuario, aplicaciones y entornos web de última generación." },
+                { name: "Diseño y Desarrollo de Videojuegos / AR & VR", desc: "Modelado 3D, entornos virtuales y narrativas interactivas para entretenimiento y educación." },
+                { name: "Marketing Digital & Comunicación Transmedia", desc: "Estrategias de posicionamiento en plataformas digitales, analítica de audiencias y producción de contenidos." }
+            ],
+            SOC: [
+                { name: "Gestión Pública & Políticas Públicas", desc: "Liderazgo en entidades gubernamentales, minería de soluciones para problemas comunitarios y desarrollo regional." },
+                { name: "Trabajo Social & Sociología Territorial", desc: "Acompañamiento a comunidades rurales/urbanas, mediación cultural y programas de inclusión social." },
+                { name: "Gerencia de ONGs & Proyectos de Impacto", desc: "Administración de recursos internacionales, desarrollo sostenible y proyectos comunitarios." }
             ]
-        },
-        {
-            module: "Módulo 1: Impacto vs. Rentabilidad (El 'Para Qué')",
-            description: "Objetivo: Medir la disposición a sacrificar ingresos por propósito, o viceversa.",
-            questions: [
-                { id: "m1_11", type: "mc", text: "La Oferta Dilema: Te ofrecen dos trabajos. ¿Cuál eliges?", options: [
-                    { value: "A", text: "Programar para una criptomoneda global ($15M COP/mes, sin aporte social)." },
-                    { value: "B", text: "Trabajar en una ONG que lleva internet a escuelas rurales ($4M COP/mes)." }
-                ]},
-                { id: "m1_12", type: "text", text: "El umbral de la 'venta': ¿En qué cifra mensual (en pesos colombianos) estarías dispuesto a trabajar para una empresa que sabes que contamina un río, solo para pagar las deudas de tu familia?" },
-                { id: "m1_13", type: "mc", text: "Fuga de Cerebros vs. Retención: ¿Qué te parece más ético?", options: [
-                    { value: "B", text: "Usar tu talento para resolver problemas en Colombia (ganando menos)." },
-                    { value: "A", text: "Irte a trabajar a Europa/EE.UU. (ganando más) y enviar remesas." }
-                ]},
-                { id: "m1_14", type: "mc", text: "Escala de Impacto: ¿Qué prefieres?", options: [
-                    { value: "A", text: "Crear una app que use 10 millones de personas en Asia para entretenerse." },
-                    { value: "B", text: "Crear un sistema de purificación de agua que use 10,000 personas en el Chocó." }
-                ]},
-                { id: "m1_15", type: "text", text: "El 'Greenwashing' Corporativo: Trabajas en marketing de una multinacional. Te piden lanzar una campaña diciendo que la empresa es 'eco-amigable', pero sabes que solo el 10% de sus procesos lo son. Si renuncias, pierdes tu bono anual. ¿Qué haces?" },
-                { id: "m1_16", type: "mc", text: "Riesgo Financiero por Impacto: ¿Estarías dispuesto a endeudarte o hipotecar el apartamento de tus padres para financiar una startup de energía solar para zonas no interconectadas?", options: [
-                    { value: "B", text: "Sí, el propósito lo vale." },
-                    { value: "A", text: "No, el riesgo financiero es muy alto." }
-                ]},
-                { id: "m1_17", type: "mc", text: "Definición de Éxito en 2035: ¿Qué te hace sentir que 'triunfaste' en la vida?", options: [
-                    { value: "A", text: "Tener libertad financiera, invertir en la bolsa y viajar por el mundo." },
-                    { value: "B", text: "Que mi comunidad me reconozca como quien transformó su realidad económica o ambiental." }
-                ]},
-                { id: "m1_18", type: "text", text: "El Salario Emocional: En una escala del 1 al 10, ¿cuánto 'salario emocional' necesitas para tolerar un salario económico bajo?" },
-                { id: "m1_19", type: "mc", text: "Innovación Frugal vs. Alta Tecnología: ¿Qué te emociona más?", options: [
-                    { value: "A", text: "Diseñar un robot quirúrgico de última generación para hospitales de alta complejidad." },
-                    { value: "B", text: "Diseñar una prótesis de bajo costo impresa en 3D para víctimas de minas antipersona." }
-                ]},
-                { id: "m1_20", type: "mc", text: "El Legado: Si en tu funeral hablaran de ti, ¿qué frase prefieres que digan?", options: [
-                    { value: "A", text: "'Fue un visionario que construyó un imperio económico y generó miles de empleos'." },
-                    { value: "B", text: "'Fue un defensor incansable que dejó nuestro territorio más limpio y justo'." }
-                ]}
-            ]
-        },
-        {
-            module: "Módulo 1: Ritmo de Vida y Estructura (El 'Cuándo' y 'Cómo')",
-            description: "Objetivo: Definir si el estudiante necesita la seguridad de la estructura o la adrenalina de la flexibilidad.",
-            questions: [
-                { id: "m1_21", type: "mc", text: "El día de pago: ¿Qué prefieres?", options: [
-                    { value: "A", text: "Recibir un salario fijo, con prestaciones sociales, primas y cesantías el mismo día cada mes." },
-                    { value: "B", text: "Facturar por proyectos o recibir un porcentaje de las ventas. Unos meses gano el triple, otros casi nada." }
-                ]},
-                { id: "m1_22", type: "mc", text: "La tolerancia a la burocracia: Para comprar unos nuevos computadores para tu equipo, ¿cómo prefieres que sea el proceso?", options: [
-                    { value: "A", text: "Llenar 5 formularios, esperar 3 aprobaciones y seguir un estricto protocolo de compras." },
-                    { value: "B", text: "Sacar mi tarjeta, comprarlos en la web en 2 clics y pedir el reembolso después." }
-                ]},
-                { id: "m1_23", type: "mc", text: "El manejo del error: En tu trabajo, cometes un error que cuesta $50 millones de pesos. ¿En qué entorno prefieres estar?", options: [
-                    { value: "A", text: "En una multinacional donde hay seguros, protocolos y un equipo legal que absorbe el golpe." },
-                    { value: "B", text: "En tu propia startup, donde ese error casi te quiebra, pero aprendes la lección en 24 horas." }
-                ]},
-                { id: "m1_24", type: "mc", text: "Las vacaciones y el descanso: ¿Cómo funciona tu desconexión?", options: [
-                    { value: "A", text: "Tengo 15 días hábiles pagados al año. Cuando los tomo, no reviso el correo." },
-                    { value: "B", text: "No tengo días fijos. Si quiero descansar una semana, simplemente no acepto proyectos." }
-                ]},
-                { id: "m1_25", type: "mc", text: "La escalera vs. El ascensor: ¿Cómo visualizas tu crecimiento profesional?", options: [
-                    { value: "A", text: "Empezar como analista, ser ascendido a coordinador en 3 años, a gerente en 7." },
-                    { value: "B", text: "Entrar a una empresa, ver un problema, crear mi propia división o fundar mi empresa a los 2 años." }
-                ]},
-                { id: "m1_26", type: "mc", text: "El tamaño del equipo: ¿En qué equipo prefieres estar?", options: [
-                    { value: "A", text: "Uno de 500 personas. Tengo un rol muy específico y sé exactamente qué me toca." },
-                    { value: "B", text: "Uno de 5 personas. Todos hacemos de todo, a veces hago mi trabajo y a veces ayudo a barrer." }
-                ]},
-                { id: "m1_27", type: "mc", text: "Beneficios vs. Libertad: ¿Qué paquete prefieres?", options: [
-                    { value: "A", text: "EPS complementaria, fondo de pensiones privado, gimnasio en la oficina y subsidio de alimentación." },
-                    { value: "B", text: "Ningún beneficio tradicional, pero libertad total para elegir mis horarios y lugar de trabajo." }
-                ]},
-                { id: "m1_28", type: "mc", text: "Reuniones y Jerarquía: ¿Cómo prefieres que se tomen las decisiones?", options: [
-                    { value: "A", text: "El jefe o el director toma la decisión basándose en datos y experiencia, y nosotros la ejecutamos." },
-                    { value: "B", text: "Nos reunimos todos (incluyendo al pasante), debatimos, votamos y si la idea del pasante es mejor, se hace." }
-                ]},
-                { id: "m1_29", type: "mc", text: "El estrés del domingo en la noche: ¿Qué sientes?", options: [
-                    { value: "A", text: "Tranquilidad. Sé que mañana tengo mis tareas claras y mi entorno es estable." },
-                    { value: "B", text: "Emoción/Ansiedad. Mañana hay que lanzar la nueva funcionalidad, no sé si va a funcionar, pero va a ser intenso." }
-                ]},
-                { id: "m1_30", type: "mc", text: "Tu 'Martes Ideal': Describe tu martes perfecto.", options: [
-                    { value: "A", text: "Llego a las 8:30 a la oficina, reviso KPIs, reunión a las 10, almuerzo en la empresa y salgo a las 5:30 p.m." },
-                    { value: "B", text: "Me despierto sin alarma, trabajo 3 horas intensas, voy al gimnasio a las 11 a.m., trabajo en cafetería y networking en la noche." }
-                ]}
-            ]
-        },
-        {
-            module: "Módulo 2: Desafíos Prácticos de IA, Resiliencia y Sistemas",
-            description: "Objetivo: Evaluar habilidades blandas, pensamiento sistémico y ético. Escribe tus resoluciones a los siguientes escenarios.",
-            questions: [
-                { id: "m2_1", type: "text", text: "🤖 El Prompt Ciego: La IA te da un resumen genérico sobre 'cómo mejorar el turismo en Cartagena'. Desafío: Reescribe el prompt original para que la IA te dé 3 estrategias específicas para el turismo comunitario en Palenque, considerando su cultura afro." },
-                { id: "m2_2", type: "text", text: "🤖 Sesgo Algorítmico: Estás usando una IA para filtrar hojas de vida, pero descartas candidatos de ciudades intermedias (ej. Ibagué) favoreciendo a Bogotá/Medellín. Desafío: ¿Cómo ajustas el prompt para corregir este sesgo regional?" },
-                { id: "m2_3", type: "text", text: "🤖 El Toque Humano: La IA escribió un excelente guion sobre el río Magdalena, pero suena 'robótico'. Desafío: ¿Qué tres elementos locales (modismos, referencias) le añadirías para que suene 100% colombiano?" },
-                { id: "m2_4", type: "text", text: "🌪️ El Fallo en Vivo: Presentando el proyecto final de grado, la plataforma VR se congela. Desafío: Tienes 10 segundos. ¿Qué dices y cómo actúas?" },
-                { id: "m2_5", type: "text", text: "🌪️ Obsolescencia Rápida: Aprendiste a programar 6 meses, y sale una nueva IA que genera ese código en segundos. Desafío: ¿Cómo reenfocas tu plan de aprendizaje para los próximos 3 meses?" },
-                { id: "m2_6", type: "text", text: "🧠 Malentendido Digital: Un compañero de Perú te envía un mensaje seco: 'Esto está mal, hazlo de nuevo'. Tú lo sientes como un ataque. Desafío: ¿Qué le respondes para aclarar sin generar conflicto?" },
-                { id: "m2_7", type: "text", text: "🧠 Choque de Tiempos: Trabajas con una comunidad indígena del Cauca (tiempo flexible) y jefes en Bogotá (cronogramas estrictos). Desafío: ¿Cómo traduces y medias las expectativas de ambos lados?" },
-                { id: "m2_8", type: "text", text: "🕸️ Efectos de la Movilidad Eléctrica: El gobierno subsidia al 100% los carros eléctricos en Bogotá. Desafío: Menciona 2 efectos negativos o inesperados (de segundo orden) que esto podría causar." },
-                { id: "m2_9", type: "text", text: "🕸️ La Paradoja del Litio: Colombia necesita litio, pero extraerlo afecta los acuíferos locales. Desafío: Propón una solución integrativa de comunidades y tecnología." },
-                { id: "m2_10", type: "text", text: "🕸️ Gentrificación Digital: Medellín se consolida como hub de nómadas digitales. Desafío: ¿Cómo afecta esto la vivienda y cultura para los residentes? ¿Qué política propones?" }
-            ]
-        },
-        {
-            module: "Módulo 3: Intereses Profesionales y Disciplinas",
-            description: "Objetivo: Definir la inclinación técnica (Bioeconomía, Tecnología o Economía Creativa).",
-            questions: [
-                { id: "m3_1", type: "likert", text: "🌿 ¿Qué tanto te atrae la idea de pasar gran parte de tu tiempo de trabajo al aire libre, en fincas, selvas o parques naturales, en lugar de estar en una oficina en la ciudad?" },
-                { id: "m3_2", type: "likert", text: "🌿 ¿Qué tanto te interesa aprender sobre cómo la genética y la biotecnología pueden crear cultivos resistentes al cambio climático en Colombia?" },
-                { id: "m3_3", type: "likert", text: "🌿 ¿Qué tanta curiosidad te genera entender los saberes ancestrales de las comunidades indígenas o campesinas para aplicarlos en la ciencia moderna?" },
-                { id: "m3_4", type: "mc", text: "🌿 El reto del cultivo: En una finca de aguacate en Antioquia hay una plaga. ¿Qué prefieres hacer?", options: [
-                    { value: "TEC", text: "A) Programar y volar drones con sensores multiespectrales para detectar la plaga." },
-                    { value: "BIO", text: "B) Ir al laboratorio a secuenciar el ADN de la plaga para crear un biocontrolador natural." },
-                    { value: "NEG", text: "C) Diseñar un modelo de negocio para que los campesinos se asocien y compren la tecnología." }
-                ]},
-                { id: "m3_5", type: "mc", text: "🌿 El agua: En la Guajira hay escasez hídrica. ¿En qué te gustaría trabajar?", options: [
-                    { value: "TEC", text: "A) Diseñando sistemas de captación de niebla y riego por goteo automatizado." },
-                    { value: "SOC", text: "B) Trabajando con las comunidades Wayú para gestionar el agua de forma justa." }
-                ]},
-                { id: "m3_6", type: "likert", text: "💻 ¿Qué tanto disfrutas resolver acertijos lógicos, sudokus o problemas matemáticos donde debes encontrar el 'patrón' oculto?" },
-                { id: "m3_7", type: "likert", text: "💻 ¿Qué tanto te frustra ver que en Colombia aún hay trámites burocráticos que no se pueden hacer desde el celular?" },
-                { id: "m3_8", type: "likert", text: "💻 ¿Qué tanto te interesa no solo usar la Inteligencia Artificial, sino entender cómo 'entrenarla' para que no cometa errores o sesgos?" },
-                { id: "m3_9", type: "mc", text: "💻 Tráfico en Bogotá: El tráfico en la Autopista Norte es un caos. ¿Cómo lo solucionarías?", options: [
-                    { value: "TEC", text: "A) Creando un algoritmo de IA que ajuste los semáforos en tiempo real." },
-                    { value: "CRE", text: "B) Diseñando una app gamificada que incentive a la gente a usar bicicleta." },
-                    { value: "SOC", text: "C) Proponiendo una reforma de movilidad urbana al concejo de la ciudad." }
-                ]},
-                { id: "m3_10", type: "mc", text: "💻 IA en la educación: ¿Cómo crees que la IA cambiará tu futuro trabajo?", options: [
-                    { value: "NEG", text: "A) La IA hará el trabajo aburrido; yo me encargaré de la estrategia y la creatividad." },
-                    { value: "TEC", text: "B) Yo seré el experto que construya, ajuste y mantenga los modelos de IA." }
-                ]},
-                { id: "m3_11", type: "likert", text: "🎨 ¿Qué tanto disfrutas contando historias, ya sea escribiendo, grabando videos, dibujando o editando fotos?" },
-                { id: "m3_12", type: "likert", text: "🎨 ¿Qué tanto te llama la atención la estética visual de los videojuegos, las películas o los mundos de realidad virtual?" },
-                { id: "m3_13", type: "likert", text: "🎨 ¿Qué tanto prefieres trabajar en proyectos donde no hay una 'respuesta única y correcta', sino que depende de tu creatividad?" },
-                { id: "m3_14", type: "mc", text: "🎨 Turismo en San Andrés: Quieren atraer más turistas respetando el ecosistema. ¿Qué propones?", options: [
-                    { value: "CRE", text: "A) Una experiencia de Realidad Virtual (VR) en Bogotá para que la gente 'visite' el mar antes de viajar." },
-                    { value: "CRE", text: "B) Una campaña transmedia con influencers locales y un podcast inmersivo." }
-                ]},
-                { id: "m3_15", type: "mc", text: "🎨 Tu superpoder: ¿Con cuál te identificas más?", options: [
-                    { value: "CRE", text: "A) 'Puedo visualizar en mi mente cómo se verá algo antes de que exista y hacerlo realidad'." },
-                    { value: "SOC", text: "B) 'Puedo conectar con las emociones de la gente y hacer que se interesen en una idea'." }
-                ]}
-            ]
-        }
-    ];
-
-    const formContent = document.getElementById('formContent');
-
-    // Función para renderizar el formulario
-    function renderForm() {
-        questionsData.forEach((mod, modIndex) => {
-            const modDiv = document.createElement('div');
-            modDiv.className = 'module';
-            modDiv.innerHTML = `<h2>${mod.module}</h2><p><em>${mod.description}</em></p>`;
-            
-            mod.questions.forEach((q, qIndex) => {
-                const qDiv = document.createElement('div');
-                qDiv.className = 'question-block';
-                
-                let inputHTML = `<div class="question-title">${q.text}</div>`;
-                
-                if (q.type === 'mc') {
-                    q.options.forEach((opt, oIndex) => {
-                        inputHTML += `
-                            <label>
-                                <input type="radio" name="${q.id}" value="${opt.value}" onchange="saveProgress()">
-                                ${opt.text}
-                            </label>
-                        `;
-                    });
-                } else if (q.type === 'text') {
-                    inputHTML += `<textarea name="${q.id}" placeholder="Escribe tu análisis aquí..." oninput="saveProgress()"></textarea>`;
-                } else if (q.type === 'likert') {
-                    inputHTML += `<div class="likert-scale">`;
-                    for (let i = 1; i <= 5; i++) {
-                        inputHTML += `
-                            <div class="likert-option">
-                                <input type="radio" name="${q.id}" value="${i}" onchange="saveProgress()">
-                                <br><small>${i}</small>
-                            </div>
-                        `;
-                    }
-                    inputHTML += `</div><small style="display:block; margin-top:5px; color:#7f8c8d;">1 = Nada de interés / 5 = Me apasiona</small>`;
-                }
-                
-                qDiv.innerHTML = inputHTML;
-                modDiv.appendChild(qDiv);
-            });
-            
-            formContent.appendChild(modDiv);
-        });
-        loadProgress();
-    }
-
-    // Guardar respuestas en localStorage
-    function saveProgress() {
-        const formData = new FormData(document.getElementById('evaluationForm'));
-        const data = Object.fromEntries(formData.entries());
-        localStorage.setItem('evaluacionVocacional', JSON.stringify(data));
-    }
-
-    // Cargar respuestas de localStorage
-    function loadProgress() {
-        const saved = localStorage.getItem('evaluacionVocacional');
-        if (saved) {
-            const data = JSON.parse(saved);
-            for (const key in data) {
-                const element = document.getElementsByName(key);
-                if (element.length > 0) {
-                    if (element[0].type === 'radio') {
-                        document.querySelector(`input[name="${key}"][value="${data[key]}"]`).checked = true;
-                    } else if (element[0].tagName === 'TEXTAREA') {
-                        element[0].value = data[key];
-                    }
-                }
-            }
-        }
-    }
-
-    // Lógica para calcular la afinidad y recomendar 3 carreras
-    function calculateResults() {
-        const formData = new FormData(document.getElementById('evaluationForm'));
-        const data = Object.fromEntries(formData.entries());
-        
-        let scores = {
-            "Ingeniería Agronómica y Bioeconomía (Trabajo de Campo)": 0,
-            "Ingeniería de Software e IA (Hubs / Nómada Digital)": 0,
-            "Diseño Digital y Comunicación Transmedia (Creatividad)": 0,
-            "Ciencias Políticas y Desarrollo Social (Impacto Comunitario)": 0,
-            "Gestión Corporativa y Negocios Digitales (Estructura/Rentabilidad)": 0
         };
 
-        let maxPoints = 0;
+        let currentQuestion = 0;
+        let userAnswers = {};
+        let studentName = "";
 
-        // Evaluación de Módulo 1 y Módulo 3
-        for (const key in data) {
-            const val = data[key];
-            
-            // Lógica Módulo 1 (A, B, C)
-            if (key.startsWith('m1_')) {
-                maxPoints += 2;
-                if (val === 'A') {
-                    scores["Ingeniería de Software e IA (Hubs / Nómada Digital)"] += 2;
-                    scores["Gestión Corporativa y Negocios Digitales (Estructura/Rentabilidad)"] += 2;
-                } else if (val === 'B') {
-                    scores["Ingeniería de Software e IA (Hubs / Nómada Digital)"] += 1;
-                    scores["Diseño Digital y Comunicación Transmedia (Creatividad)"] += 1;
-                } else if (val === 'C') {
-                    scores["Ingeniería Agronómica y Bioeconomía (Trabajo de Campo)"] += 2;
-                    scores["Ciencias Políticas y Desarrollo Social (Impacto Comunitario)"] += 2;
-                }
+        function startTest() {
+            const inputName = document.getElementById('student-name-input').value.trim();
+            if(!inputName) {
+                alert("Por favor, ingresa tu nombre completo.");
+                return;
             }
+            studentName = inputName;
+            document.getElementById('user-display').innerText = "Estudiante: " + studentName;
+            document.getElementById('welcome-modal').classList.add('hidden');
+            document.getElementById('test-screen').classList.remove('hidden');
+
+            renderNavGrid();
+            loadQuestion(0);
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+            questions.forEach((q, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-btn';
+                btn.id = `nav-${index}`;
+                btn.innerText = index + 1;
+                btn.onclick = () => loadQuestion(index);
+                grid.appendChild(btn);
+            });
+        }
+
+        function loadQuestion(index) {
+            currentQuestion = index;
+            const q = questions[index];
+
+            document.getElementById('module-title').innerText = q.module;
+            document.getElementById('question-text').innerText = `${q.id}. ${q.text}`;
+
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = '';
+
+            q.options.forEach((opt, optIdx) => {
+                const label = document.createElement('label');
+                label.className = 'option-label';
+                
+                const checked = userAnswers[q.id] && userAnswers[q.id].text === opt.text ? 'checked' : '';
+                
+                label.innerHTML = `
+                    <input type="radio" name="q_opt" value="${optIdx}" ${checked} onchange="selectOption(${q.id}, ${optIdx})">
+                    <span>${opt.text}</span>
+                `;
+                optionsBox.appendChild(label);
+            });
+
+            // Actualizar botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            const currentNavBtn = document.getElementById(`nav-${index}`);
+            if(currentNavBtn) currentNavBtn.classList.add('active');
+
+            document.getElementById('btn-prev').disabled = index === 0;
             
-            // Lógica Módulo 3 (Likert 1-5 y Múltiple)
-            if (key.startsWith('m3_')) {
-                if (!isNaN(val)) { // Es un Likert
-                    maxPoints += 5;
-                    const points = parseInt(val);
-                    if (key.includes('m3_1') || key.includes('m3_2') || key.includes('m3_3')) scores["Ingeniería Agronómica y Bioeconomía (Trabajo de Campo)"] += points;
-                    if (key.includes('m3_6') || key.includes('m3_7') || key.includes('m3_8')) scores["Ingeniería de Software e IA (Hubs / Nómada Digital)"] += points;
-                    if (key.includes('m3_11') || key.includes('m3_12') || key.includes('m3_13')) scores["Diseño Digital y Comunicación Transmedia (Creatividad)"] += points;
-                } else { // Es MC con códigos TEC, BIO, NEG, SOC, CRE
-                    maxPoints += 5;
-                    if (val === 'TEC') scores["Ingeniería de Software e IA (Hubs / Nómada Digital)"] += 5;
-                    if (val === 'BIO') scores["Ingeniería Agronómica y Bioeconomía (Trabajo de Campo)"] += 5;
-                    if (val === 'NEG') scores["Gestión Corporativa y Negocios Digitales (Estructura/Rentabilidad)"] += 5;
-                    if (val === 'SOC') scores["Ciencias Políticas y Desarrollo Social (Impacto Comunitario)"] += 5;
-                    if (val === 'CRE') scores["Diseño Digital y Comunicación Transmedia (Creatividad)"] += 5;
-                }
+            if(index === questions.length - 1) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-finish').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-finish').classList.add('hidden');
             }
         }
 
-        // Convertir a porcentajes y ordenar
-        const resultsArray = Object.keys(scores).map(career => {
-            const percent = maxPoints > 0 ? Math.round((scores[career] / maxPoints) * 100) : 0;
-            return { career, percent };
-        });
+        function selectOption(qId, optionIndex) {
+            const q = questions.find(item => item.id === qId);
+            const selectedOpt = q.options[optionIndex];
+            
+            userAnswers[qId] = {
+                text: selectedOpt.text,
+                cat: selectedOpt.cat,
+                questionText: q.text,
+                module: q.module
+            };
 
-        resultsArray.sort((a, b) => b.percent - a.percent);
-
-        // Mostrar las 3 principales
-        const recommendationsDiv = document.getElementById('careerRecommendations');
-        recommendationsDiv.innerHTML = '';
-        
-        for (let i = 0; i < 3; i++) {
-            const item = resultsArray[i];
-            const div = document.createElement('div');
-            div.className = 'career-card';
-            div.innerHTML = `
-                <div class="career-title">#${i + 1}: ${item.career}</div>
-                <div class="career-match">Afinidad: ${item.percent}%</div>
-                <p style="margin-top:5px; font-size:0.9em; color:#555;">Perfil de aprendizaje adaptado a tus elecciones de geografía, impacto social y ritmo estructural.</p>
-            `;
-            recommendationsDiv.appendChild(div);
+            const navBtn = document.getElementById(`nav-${currentQuestion}`);
+            if(navBtn) navBtn.classList.add('answered');
         }
 
-        document.getElementById('results').style.display = 'block';
-        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
-    }
+        function navigate(dir) {
+            let nextIndex = currentQuestion + dir;
+            if(nextIndex >= 0 && nextIndex < questions.length) {
+                loadQuestion(nextIndex);
+            }
+        }
 
-    // Inicializar
-    renderForm();
+        function calculateResults() {
+            const answeredCount = Object.keys(userAnswers).length;
+            if(answeredCount < questions.length) {
+                if(!confirm(`Has respondido ${answeredCount} de ${questions.length} preguntas. ¿Deseas finalizar de todos modos?`)) {
+                    return;
+                }
+            }
 
-</script>
+            // Calcular puntajes por categoría
+            let scores = { AGRO: 0, TECH: 0, CREA: 0, SOC: 0 };
+            Object.values(userAnswers).forEach(ans => {
+                if(ans.cat && scores[ans.cat] !== undefined) {
+                    scores[ans.cat]++;
+                }
+            });
+
+            // Ordenar categorías por puntaje
+            let sortedCats = Object.keys(scores).sort((a,b) => scores[b] - scores[a]);
+
+            // Obtener carreras recomendadas
+            let topCareers = [];
+            sortedCats.forEach(cat => {
+                careerCatalog[cat].forEach(carrera => {
+                    if(topCareers.length < 3) {
+                        topCareers.push({ ...carrera, cat: cat, score: scores[cat] });
+                    }
+                });
+            });
+
+            window.recommendedCareers = topCareers;
+            window.finalScores = scores;
+
+            // Renderizar resultados en pantalla
+            document.getElementById('test-screen').classList.add('hidden');
+            document.getElementById('results-screen').style.display = 'block';
+
+            const container = document.getElementById('careers-container');
+            container.innerHTML = '';
+
+            topCareers.forEach((car, i) => {
+                const card = document.createElement('div');
+                card.className = 'career-card';
+                card.innerHTML = `
+                    <h4>${i + 1}. ${car.name}</h4>
+                    <p style="font-size:0.95rem; margin-top:5px;">${car.desc}</p>
+                    <small style="color:#777;">Afinidad detectada en categoría: ${car.cat} (${car.score} puntos)</small>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function exportToTxt() {
+            let now = new Date();
+            let dateStr = now.toLocaleDateString('es-CO') + ' ' + now.toLocaleTimeString('es-CO');
+
+            let txtContent = "====================================================\n";
+            txtContent += "     INFORME DE RESULTADOS TEST VOCACIONAL (ICFES)   \n";
+            txtContent += "====================================================\n\n";
+            txtContent += `Estudiante: ${studentName}\n`;
+            txtContent += `Fecha de realización: ${dateStr}\n`;
+            txtContent += `Preguntas Respondidas: ${Object.keys(userAnswers).length} de ${questions.length}\n\n`;
+
+            txtContent += "----------------------------------------------------\n";
+            txtContent += "PUNTAJES OBTENIDOS POR ÁREA DE INTERÉS:\n";
+            txtContent += "----------------------------------------------------\n";
+            txtContent += `- Agroecología, Biotecnología & Territorio (AGRO): ${window.finalScores.AGRO} pts\n`;
+            txtContent += `- Tecnología, Programación & Ciencias Exactas (TECH): ${window.finalScores.TECH} pts\n`;
+            txtContent += `- Economía Creativa, Arte & Marketing Digital (CREA): ${window.finalScores.CREA} pts\n`;
+            txtContent += `- Impacto Social, Humanidades & Ciencias Políticas (SOC): ${window.finalScores.SOC} pts\n\n`;
+
+            txtContent += "----------------------------------------------------\n";
+            txtContent += "TOP 3 CARRERAS RECOMENDADAS:\n";
+            txtContent += "----------------------------------------------------\n";
+            window.recommendedCareers.forEach((c, idx) => {
+                txtContent += `${idx + 1}. ${c.name}\n   Descripción: ${c.desc}\n\n`;
+            });
+
+            txtContent += "====================================================\n";
+            txtContent += "DETALLE COMPLETO DE RESPUESTAS SELECCIONADAS:\n";
+            txtContent += "====================================================\n\n";
+
+            questions.forEach(q => {
+                let ans = userAnswers[q.id];
+                txtContent += `Pregunta ${q.id} [${q.module}]:\n`;
+                txtContent += `Enunciado: ${q.text}\n`;
+                txtContent += `Respuesta seleccionada: ${ans ? ans.text : "NO RESPONDIDA"}\n`;
+                txtContent += `----------------------------------------------------\n`;
+            });
+
+            // Descargar el archivo .txt
+            const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Resultado_Test_Vocacional_${studentName.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
 </body>
 </html>
