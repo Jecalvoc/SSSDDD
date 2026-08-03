@@ -1,916 +1,823 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prueba de Orientación Vocacional - ICFES Style</title>
-    <style>
-        :root {
-            --icfes-blue: #003366;
-            --icfes-light-blue: #0056b3;
-            --icfes-accent: #f39c12;
-            --bg-gray: #f4f6f9;
-            --text-color: #2c3e50;
-            --border-color: #dcdfe6;
-            --success-color: #27ae60;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Razonamiento Cuantitativo · Práctica Saber Pro (Icfes 2018)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/latin-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/latin-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/latin-700-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/inter@latest/latin-800-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/space-grotesk@latest/latin-500-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/space-grotesk@latest/latin-700-normal.css">
+<style>
+:root{
+  --navy:#0e2a54; --navy2:#123669; --ink:#17233b; --mut:#5b6b85;
+  --yellow:#fcd116; --blue:#003893; --red:#ce1126;
+  --bg:#eef2f8; --card:#ffffff; --line:#dbe3f0;
+  --ok:#148a52; --okbg:#e6f7ee; --bad:#d33a49; --badbg:#fdecee;
+  --r:16px; --sh:0 10px 30px rgba(14,42,84,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+h1,h2,h3,.disp{font-family:'Space Grotesk','Inter',sans-serif}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%;display:block}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+/* ===== Header ===== */
+.top{background:var(--navy);color:#fff}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--yellow),#f5b70a);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.brand b{font-family:'Space Grotesk';font-size:18px;letter-spacing:.2px;display:block;line-height:1.1}
+.brand small{color:#b9c8e4;font-size:12px}
+.top-meta{font-size:12px;color:#b9c8e4;text-align:right}
+.flag{height:5px;background:linear-gradient(90deg,var(--yellow) 0 50%,var(--blue) 50% 75%,var(--red) 75% 100%)}
 
-        body {
-            background-color: var(--bg-gray);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+/* ===== Screens ===== */
+.screen{display:none}
+.screen.on{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
 
-        header {
-            background-color: var(--icfes-blue);
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
+/* ===== Home ===== */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:26px 0 10px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;color:var(--navy);letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--blue);position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--yellow);z-index:-1;opacity:.7;border-radius:3px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--navy);box-shadow:var(--sh);margin-bottom:16px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(20,138,82,.35)}50%{box-shadow:0 0 0 6px rgba(20,138,82,0)}}
+.hero p.lead{color:var(--mut);margin:16px 0 22px;max-width:52ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--sh)}
+.stat b{font-family:'Space Grotesk';font-size:20px;color:var(--navy);display:block;line-height:1}
+.stat span{font-size:11.5px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px}
+.mode{border-radius:14px;padding:18px;text-align:left;border:2px solid transparent;transition:.18s;position:relative;overflow:hidden}
+.mode h3{font-size:16px;margin-bottom:6px}
+.mode p{font-size:12.5px;opacity:.85}
+.mode.exam{background:var(--navy);color:#fff;box-shadow:0 12px 26px rgba(14,42,84,.35)}
+.mode.exam:hover{transform:translateY(-3px)}
+.mode.prac{background:#fff;color:var(--navy);border-color:var(--line);box-shadow:var(--sh)}
+.mode.prac:hover{transform:translateY(-3px);border-color:var(--yellow)}
+.mode .tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:.6px;background:var(--yellow);color:var(--navy);border-radius:6px;padding:3px 8px}
+.hero-art{position:relative}
+.hero-art .frame{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(14,42,84,.28);border:1px solid rgba(255,255,255,.35)}
+.float-card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(14,42,84,.22);padding:12px 16px;font-size:12px;font-weight:700;color:var(--navy);display:flex;gap:10px;align-items:center}
+.float-card .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.fc1{top:18px;left:-18px;animation:float 5s ease-in-out infinite}
+.fc2{bottom:22px;right:-14px;animation:float 6s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.comps{margin-top:44px}
+.comps h2{font-size:22px;color:var(--navy);margin-bottom:14px}
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.comp-card{background:#fff;border-radius:14px;border:1px solid var(--line);border-top:5px solid;padding:18px;box-shadow:var(--sh)}
+.comp-card h3{font-size:15px;margin-bottom:6px}
+.comp-card p{font-size:12.5px;color:var(--mut)}
+.cc-i{border-top-color:var(--blue)} .cc-a{border-top-color:var(--red)} .cc-f{border-top-color:var(--ok)}
+.hint{margin-top:26px;background:#fff8dd;border:1px solid #f0dd8a;border-radius:12px;padding:14px 18px;font-size:13px;color:#6b5a10}
 
-        header h1 {
-            font-size: 1.4rem;
-            font-weight: 600;
-        }
+/* ===== Quiz ===== */
+.subbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.subbar-in{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:16px}
+.prog{flex:1;height:8px;background:#e2e8f4;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--navy));border-radius:99px;transition:width .35s ease}
+.sb-item{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.chip-time{background:var(--navy);color:#fff;border-radius:8px;padding:5px 10px;font-family:'Space Grotesk';font-size:14px;letter-spacing:1px}
+.chip-time.warn{background:var(--bad);animation:pulse 1.2s infinite}
+.btn{border:none;border-radius:10px;padding:10px 18px;font-weight:700;font-size:13.5px;transition:.15s}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn.ghost:hover{border-color:var(--navy)}
+.btn.warn{background:var(--red);color:#fff}
+.btn.warn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.quiz-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start;padding-top:24px}
+.ctx{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:18px;overflow:hidden;scroll-margin-top:76px}
+.ctx summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#f4f8ff,#fff);font-weight:800;color:var(--navy);font-size:14px}
+.ctx summary::-webkit-details-marker{display:none}
+.ctx summary .chev{margin-left:auto;transition:.25s;font-size:12px;color:var(--mut)}
+.ctx[open] summary .chev{transform:rotate(180deg)}
+.ctx .ctx-body{padding:6px 20px 20px}
+.ctx .ctx-tag{font-size:10.5px;font-weight:800;letter-spacing:.8px;background:var(--yellow);color:var(--navy);border-radius:6px;padding:3px 8px;text-transform:uppercase}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px;scroll-margin-top:76px;animation:qin .3s ease}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.q-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{background:var(--navy);color:#fff;border-radius:8px;padding:5px 12px;font-weight:800;font-size:12.5px;font-family:'Space Grotesk';letter-spacing:.5px}
+.qcomp{border-radius:8px;padding:5px 12px;font-weight:700;font-size:12px}
+.qc-I{background:#e8f0fe;color:var(--blue)} .qc-A{background:#fde8ea;color:var(--red)} .qc-F{background:#e7f6ec;color:var(--ok)}
+.qstmt{font-size:15.5px;margin-bottom:18px;color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:.15s;font-size:14.5px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--navy);transform:translateY(-1px);box-shadow:0 6px 16px rgba(14,42,84,.1)}
+.opt .let{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--mut);transition:.15s}
+.opt.sel{border-color:var(--navy);background:#eef3fb}
+.opt.sel .let{background:var(--navy);border-color:var(--navy);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .let{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .let{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.feedback{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:13.5px;display:none;animation:qin .3s ease}
+.feedback.on{display:block}
+.feedback.ok{background:var(--okbg);border:1px solid #b7e6cd;color:#0d5c37}
+.feedback.bad{background:var(--badbg);border:1px solid #f3c1c8;color:#8c2531}
+.feedback b{display:block;margin-bottom:3px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.side{position:sticky;top:70px;display:grid;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.panel h4{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pal{height:38px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--mut);transition:.12s}
+.pal:hover{border-color:var(--navy);color:var(--navy)}
+.pal.cur{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 5px 12px rgba(14,42,84,.3)}
+.pal.done{border-color:#b9d8c6;background:var(--okbg);color:var(--ok)}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--mut);margin-top:12px;flex-wrap:wrap}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+.lg-cur i{background:var(--navy);border-color:var(--navy)}
+.lg-done i{background:var(--okbg);border-color:#b9d8c6}
 
-        .user-info-bar {
-            font-size: 0.95rem;
-            background: rgba(255,255,255,0.1);
-            padding: 5px 12px;
-            border-radius: 4px;
-        }
+/* ===== Tablas / gráficos ===== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+table.data{border-collapse:collapse;width:100%;font-size:12.5px;min-width:560px}
+table.data th,table.data td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th{background:var(--navy);color:#fff;font-weight:700;text-align:center}
+table.data th:first-child,table.data td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700}
+table.data th:first-child{background:var(--navy)}
+table.data tr:last-child td{border-bottom:none}
+table.data tr.tot td{background:#f2f6fd;font-weight:800}
+.note{font-size:11.5px;color:var(--mut);margin-top:6px}
+svg.chart{width:100%;height:auto;display:block;margin:8px 0}
+svg.chart .bar{fill:var(--blue);transition:.2s}
+svg.chart .bar:hover{fill:var(--navy)}
+svg.chart text{font-family:'Space Grotesk';fill:var(--ink)}
+.quote{border-left:4px solid var(--yellow);background:#fbf8ec;border-radius:0 10px 10px 0;padding:14px 16px;font-size:13.5px;font-style:italic;margin:14px 0;color:#4c4326}
+.assets{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.asset{background:#f2f6fd;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--navy)}
+.asset span{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.tree{margin:18px 0 6px;text-align:center}
+.tree-root{display:inline-block;background:var(--navy);color:#fff;border-radius:12px;padding:10px 22px;font-weight:800;font-family:'Space Grotesk';box-shadow:0 8px 20px rgba(14,42,84,.25)}
+.tree-v{width:2px;height:20px;background:var(--line);margin:0 auto}
+.tree-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:18px}
+.tree-row::before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:var(--line)}
+.branch{position:relative;min-width:96px}
+.branch::before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:var(--line)}
+.node{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;color:var(--navy)}
+.node.dead{border-style:dashed;border-color:var(--mut);color:var(--mut)}
+.node.dead span{display:block;font-size:10px;font-weight:600}
+.kids{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:center;position:relative;padding-top:12px}
+.kids::before{content:"";position:absolute;top:-2px;left:50%;width:2px;height:12px;background:var(--line)}
+.kid{background:var(--yellow);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--navy)}
+td.occ{background:#c9d2e0 !important;color:#5b6b85;text-align:center !important;font-size:10px}
+.aromas{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.aroma{border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;border:1.5px solid var(--line);background:#fff}
+.formula{background:#0e2a54;color:#fff;border-radius:12px;padding:16px 20px;font-family:'Space Grotesk';font-size:17px;text-align:center;margin:12px 0;letter-spacing:.5px}
+.formula small{display:block;color:#9fb3d9;font-size:11px;font-family:'Inter';margin-top:6px;letter-spacing:0}
 
-        main {
-            flex: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
+/* ===== Resultados ===== */
+.res-head{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:stretch}
+.score-card{background:var(--navy);color:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 44px rgba(14,42,84,.35);position:relative;overflow:hidden}
+.score-card::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--yellow) 0 50%,var(--blue) 50% 75%,var(--red) 75% 100%)}
+.donut{position:relative;width:150px;height:150px}
+.donut svg{transform:rotate(-90deg)}
+.donut .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:'Space Grotesk';font-size:34px;font-weight:700}
+.score-card h2{margin-top:12px;font-size:20px;text-align:center}
+.res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;width:100%}
+.rs{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px;text-align:center}
+.rs b{font-family:'Space Grotesk';font-size:22px;display:block}
+.rs span{font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;opacity:.75}
+.rs.ok b{color:#7ee2ae}.rs.bad b{color:#ff9aa6}.rs.nul b{color:#c9d6ef}
+.comp-res{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px}
+.comp-res h3{font-size:16px;color:var(--navy);margin-bottom:16px}
+.cbar{margin-bottom:16px}
+.cbar .lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.cbar .track{height:10px;background:#edf1f9;border-radius:99px;overflow:hidden}
+.cbar .fill{height:100%;border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.res-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.review{margin-top:30px}
+.review h3{font-size:18px;color:var(--navy);margin-bottom:14px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.rev summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer}
+.rev summary::-webkit-details-marker{display:none}
+.rev .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;font-family:'Space Grotesk'}
+.rev .st{flex:0 0 auto;border-radius:999px;font-size:11px;font-weight:800;padding:4px 12px}
+.st.ok{background:var(--okbg);color:var(--ok)} .st.bad{background:var(--badbg);color:var(--bad)} .st.nul{background:#eef1f7;color:var(--mut)}
+.rev .sumt{flex:1;min-width:0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rev .chev{color:var(--mut);font-size:12px;transition:.2s}
+.rev[open] .chev{transform:rotate(180deg)}
+.rev-body{padding:4px 18px 18px;border-top:1px dashed var(--line)}
+.rev-body .qstmt{margin:14px 0 12px;font-size:14px}
+.rev-opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;font-size:13.5px;margin-bottom:6px;border:1px solid var(--line)}
+.rev-opt .let{font-weight:800;flex:0 0 22px}
+.rev-opt.ok{border-color:var(--ok);background:var(--okbg)}
+.rev-opt.bad{border-color:var(--bad);background:var(--badbg)}
+.rev-exp{margin-top:12px;background:#f6f9ff;border:1px solid #dbe7fb;border-radius:10px;padding:12px 14px;font-size:13px;color:#33415e}
+.rev-exp b{color:var(--navy)}
 
-        .card {
-            background: white;
-            border-radius: 8px;
-            padding: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-        }
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(14,42,84,.5);backdrop-filter:blur(4px);display:none;place-items:center;z-index:100;padding:20px}
+.modal.on{display:grid}
+.modal-card{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:qin .25s ease}
+.modal-card h3{color:var(--navy);font-size:18px;margin-bottom:10px}
+.modal-card p{font-size:14px;color:var(--mut);margin-bottom:20px}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end}
 
-        /* Modal Inicial */
-        #welcome-modal {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
+footer{background:var(--navy);color:#9fb3d9;font-size:12px;margin-top:40px}
+footer .in{max-width:1180px;margin:0 auto;padding:22px}
+footer b{color:#fff}
 
-        .modal-content {
-            background: white;
-            padding: 35px;
-            border-radius: 8px;
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
-        }
-
-        .modal-content input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            margin: 20px 0;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 1rem;
-        }
-
-        .btn {
-            background-color: var(--icfes-light-blue);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            font-size: 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn:hover {
-            background-color: var(--icfes-blue);
-        }
-
-        .btn-success {
-            background-color: var(--success-color);
-        }
-        .btn-success:hover {
-            background-color: #219150;
-        }
-
-        /* Interfaz de Examen */
-        .test-container {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 20px;
-        }
-
-        .module-header {
-            background: var(--icfes-blue);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 4px 4px 0 0;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .question-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        .option-label {
-            display: flex;
-            align-items: flex-start;
-            padding: 12px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .option-label:hover {
-            background-color: #f0f4f8;
-        }
-
-        .option-label input {
-            margin-right: 12px;
-            margin-top: 3px;
-        }
-
-        /* Cuadrícula de Navegación */
-        .nav-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .nav-btn {
-            padding: 8px;
-            border: 1px solid var(--border-color);
-            background: white;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .nav-btn.answered {
-            background-color: var(--icfes-light-blue);
-            color: white;
-            border-color: var(--icfes-light-blue);
-        }
-
-        .nav-btn.active {
-            border: 2px solid var(--icfes-accent);
-            font-weight: bold;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-
-        /* Pantalla de Resultados */
-        #results-screen {
-            display: none;
-        }
-
-        .career-card {
-            border-left: 5px solid var(--icfes-accent);
-            background: #fff8ec;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 0 4px 4px 0;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  .quiz-grid{grid-template-columns:1fr}
+  .side{position:static}
+  .res-head{grid-template-columns:1fr}
+  .comp-grid{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>SISTEMA DE EVALUACIÓN VOCACIONAL (TIPO ICFES)</h1>
-        <div class="user-info-bar" id="user-display">Estudiante: No registrado</div>
-    </header>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="#0e2a54" stroke-width="2.6" stroke-linecap="round"/></svg>
+      </div>
+      <div><b>Saber Pro · Razonamiento Cuantitativo</b><small>Simulador interactivo de práctica</small></div>
+    </div>
+    <div class="top-meta">Cuadernillo oficial de preguntas<br>Icfes · 2018 · Uso académico</div>
+  </div>
+  <div class="flag"></div>
+</header>
 
-    <!-- Modal para ingresar el nombre -->
-    <div id="welcome-modal">
-        <div class="modal-content">
-            <h2>Bienvenido a la Prueba Vocacional</h2>
-            <p style="margin-top:10px; color:#666;">Ingresa tu nombre completo para comenzar la evaluación de 100 reactivos/preguntas distribuidas por módulos.</p>
-            <input type="text" id="student-name-input" placeholder="Nombre completo del estudiante..." autofocus>
-            <button class="btn" onclick="startTest()">Iniciar Prueba</button>
+<!-- ============ HOME ============ -->
+<section id="home" class="screen on">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="kicker"><i></i> Módulo de práctica · Exámenes Saber</span>
+        <h1>Prepárate para <em>Saber Pro</em> con preguntas reales del Icfes</h1>
+        <p class="lead">Este simulador reúne las 25 preguntas del cuadernillo de <strong>Razonamiento Cuantitativo (2018)</strong> con sus contextos, tablas, gráficas y esquemas. Evalúa competencias: interpreta, argumenta y formula soluciones.</p>
+        <div class="stats">
+          <div class="stat"><b>25</b><span>Preguntas</span></div>
+          <div class="stat"><b>9</b><span>Contextos</span></div>
+          <div class="stat"><b>3</b><span>Competencias</span></div>
+          <div class="stat"><b>45′</b><span>Tiempo sugerido</span></div>
         </div>
+        <div class="modes">
+          <button class="mode exam" id="btnExam"><span class="tag">SIMULACRO</span><h3>🎓 Modo Examen</h3><p>25 preguntas · 45 minutos · resultados y revisión al final, como en la prueba real.</p></button>
+          <button class="mode prac" id="btnPractice"><h3>✏️ Modo Práctica</h3><p>Retroalimentación inmediata con la explicación de cada respuesta.</p></button>
+        </div>
+        <div class="hint">💡 <strong>Recuerda:</strong> los exámenes Saber evalúan competencias. En cada pregunta encontrarás una situación en la que deberás aplicar tus conocimientos para elegir la respuesta correcta.</div>
+      </div>
+      <div class="hero-art">
+        <div class="frame"><img src="https://image.qwenlm.ai/public_source/34eae1f3-0794-4b21-99a2-5c366dca207e/16b0da58f-d5df-4537-b6d0-c0fc7182a8c3.png" alt="Ilustración de datos y matemáticas"></div>
+        <div class="float-card fc1"><span class="ic" style="background:#e8f0fe">📊</span> Tablas y gráficas reales del cuadernillo</div>
+        <div class="float-card fc2"><span class="ic" style="background:#e7f6ec">✅</span> Clave de respuestas oficial incluida</div>
+      </div>
     </div>
 
-    <main>
-        <!-- Panel del Test -->
-        <div id="test-screen" class="test-container hidden">
-            <div>
-                <div class="card">
-                    <div class="module-header" id="module-title">Módulo 1</div>
-                    <div class="question-title" id="question-text">Cargando pregunta...</div>
-                    <div class="options-container" id="options-box"></div>
-                    <div class="controls">
-                        <button class="btn" id="btn-prev" onclick="navigate(-1)">Anterior</button>
-                        <button class="btn" id="btn-next" onclick="navigate(1)">Siguiente</button>
-                        <button class="btn btn-success hidden" id="btn-finish" onclick="calculateResults()">Finalizar y Ver Resultados</button>
-                    </div>
-                </div>
-            </div>
+    <div class="comps">
+      <h2>¿Qué evalúa este módulo?</h2>
+      <div class="comp-grid">
+        <div class="comp-card cc-i"><h3 style="color:var(--blue)">Interpretación</h3><p>Comprende y transforma la información cuantitativa y esquemática presentada en distintos formatos.</p></div>
+        <div class="comp-card cc-a"><h3 style="color:var(--red)">Argumentación</h3><p>Valida procedimientos y estrategias matemáticas utilizadas para dar solución a problemas.</p></div>
+        <div class="comp-card cc-f"><h3 style="color:var(--ok)">Formulación y ejecución</h3><p>Frente a un problema con información cuantitativa, plantea e implementa estrategias que lleven a soluciones adecuadas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <!-- Navegador Hoja de Respuestas -->
-            <div class="card">
-                <h3>Hoja de Respuestas</h3>
-                <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">Asegúrate de responder todas las preguntas.</p>
-                <div class="nav-grid" id="question-grid"></div>
-            </div>
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="screen">
+  <div class="subbar">
+    <div class="subbar-in">
+      <span class="sb-item" id="modeLabel">🎓 Modo Examen</span>
+      <div class="prog"><i id="progFill"></i></div>
+      <span class="sb-item" id="answeredCount">0 / 25</span>
+      <span class="chip-time" id="timerChip">45:00</span>
+      <button class="btn warn" id="btnFinish">Finalizar</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="quiz-grid">
+      <div id="mainCol"></div>
+      <aside class="side">
+        <div class="panel">
+          <h4>Navegación de preguntas</h4>
+          <div class="palette" id="palette"></div>
+          <div class="legend">
+            <span class="lg-cur"><i></i>Actual</span>
+            <span class="lg-done"><i></i>Contestada</span>
+            <span><i></i>Pendiente</span>
+          </div>
         </div>
-
-        <!-- Pantalla de Resultados -->
-        <div id="results-screen" class="card">
-            <h2>Resultados del Test Vocacional</h2>
-            <p style="margin-bottom: 20px;">Basado en las respuestas seleccionadas, el sistema ha generado tu perfil vocacional y las carreras recomendadas.</p>
-
-            <h3 style="margin-bottom: 15px; color: var(--icfes-blue);">Top 3 Carreras Recomendadas:</h3>
-            <div id="careers-container"></div>
-
-            <button class="btn btn-success" style="margin-top: 20px;" onclick="exportToTxt()">Descargar Informe Completo (.txt)</button>
+        <div class="panel">
+          <h4>Atajos de teclado</h4>
+          <p style="font-size:12px;color:var(--mut)"><b>A–D</b> o <b>1–4</b>: elegir opción<br><b>←</b> / <b>→</b>: cambiar de pregunta</p>
         </div>
-    </main>
+      </aside>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // Banco de Preguntas basado estrictamente en el documento ingresado
-        const questions = [
-            // MODULO 1: Modalidad, Impacto y Ritmo
-            { id: 1, module: "Módulo 1: Modalidad y Geografía", text: "La vista desde tu 'oficina': Si pudieras elegir tu ventana ideal para trabajar 8 horas al día, ¿cuál prefieres?", options: [
-                { text: "A) Las montañas y calles empedradas de un Pueblo Patrimonio.", cat: "AGRO" },
-                { text: "B) El skyline de un hub de innovación con coworkings.", cat: "TECH" },
-                { text: "C) La selva, el río o cultivos extensivos, con botas puestas.", cat: "SOC" }
-            ]},
-            { id: 2, module: "Módulo 1: Modalidad y Geografía", text: "El dilema de la conectividad: Estás en un pueblo, pero el internet cae. ¿Cómo te sientes?", options: [
-                { text: "A) Frustrado; prefiero vivir en la ciudad con fibra óptica.", cat: "TECH" },
-                { text: "B) Tranquilo; tengo plan de datos y gestiono la desconexión.", cat: "AGRO" }
-            ]},
-            { id: 3, module: "Módulo 1: Modalidad y Geografía", text: "Tu red social y ocio: Después de las 6:00 p.m., ¿qué prefieres hacer?", options: [
-                { text: "A) Ir a un meetup de tecnología o concierto indie.", cat: "TECH" },
-                { text: "B) Caminar por la plaza y disfrutar la tranquilidad del pueblo.", cat: "AGRO" },
-                { text: "C) Compartir con la comunidad local escuchando sus necesidades.", cat: "SOC" }
-            ]},
-            { id: 4, module: "Módulo 1: Modalidad y Geografía", text: "La logística del día a día: ¿Cómo prefieres resolver tus trámites básicos?", options: [
-                { text: "A) Todo a menos de 15 minutos en carro o transporte masivo.", cat: "TECH" },
-                { text: "B) Pedir por apps y hacer viajes mensuales a la ciudad.", cat: "CREA" },
-                { text: "C) Hacer parte de redes comunitarias donde nos ayudamos.", cat: "SOC" }
-            ]},
-            { id: 5, module: "Módulo 1: Modalidad y Geografía", text: "El tipo de colaboración: Tu equipo está disperso. ¿Cómo prefieres trabajar?", options: [
-                { text: "A) 100% asíncrono: cada uno en su casa/pueblo.", cat: "TECH" },
-                { text: "B) Presencial diario: me encanta la energía de la oficina.", cat: "CREA" },
-                { text: "C) Híbrido de campo: semanas en territorio y semanas sistematizando.", cat: "SOC" }
-            ]},
-            { id: 6, module: "Módulo 1: Modalidad y Geografía", text: "Tolerancia a la incomodidad física en el trabajo ideal:", options: [
-                { text: "A) Cero. Clima controlado, silla ergonómica.", cat: "TECH" },
-                { text: "B) Bajo/Medio. Caminar pero dormir en cama cómoda.", cat: "CREA" },
-                { text: "C) Alto. Dormir en hamaca, lluvia, sol o viajar en chiva/canoa.", cat: "AGRO" }
-            ]},
-            { id: 7, module: "Módulo 1: Modalidad y Geografía", text: "Inglés y globalización: ¿Qué rol juega en tu entorno ideal?", options: [
-                { text: "A) Vital. Trabajo para empresas internacionales ganando en dólares.", cat: "TECH" },
-                { text: "B) Importante. Multinacionales en grandes ciudades.", cat: "CREA" },
-                { text: "C) Secundario. Trabajo directo con comunidades locales o Estado.", cat: "SOC" }
-            ]},
-            { id: 8, module: "Módulo 1: Modalidad y Geografía", text: "Costo de vida vs. Ingresos: ¿Qué ecuación prefieres?", options: [
-                { text: "A) Ganar en dólares pero gastar en ciudad costosa.", cat: "TECH" },
-                { text: "B) Ganar en dólares/euros y vivir en un pueblo colombiano ahorrando.", cat: "AGRO" },
-                { text: "C) Salario justo en pesos integrados en la economía local.", cat: "SOC" }
-            ]},
-            { id: 9, module: "Módulo 1: Modalidad y Geografía", text: "Movilidad y transporte en tu día a día:", options: [
-                { text: "A) En bicicleta, patinete o transporte público masivo.", cat: "CREA" },
-                { text: "B) Caminando; todo queda cerca en mi pueblo.", cat: "AGRO" },
-                { text: "C) En moto, lancha o 4x4 por vías destapadas.", cat: "SOC" }
-            ]},
-            { id: 10, module: "Módulo 1: Modalidad y Geografía", text: "Tu 'Norte' Geográfico: Si te ofrecen el mismo salario, ¿dónde firmas?", options: [
-                { text: "A) Rascacielos en el centro financiero de Bogotá/Medellín.", cat: "TECH" },
-                { text: "B) Casa de bahareque adaptada en el Eje Cafetero/Costa.", cat: "CREA" },
-                { text: "C) Base de operaciones en Llanos, Amazonía o Pacífico.", cat: "AGRO" }
-            ]},
-            { id: 11, module: "Módulo 1: Impacto vs Rentabilidad", text: "La Oferta Dilema: ¿Programar criptomonedas ($15M) o trabajar en ONG de internet rural ($4M)?", options: [
-                { text: "A) Opción A: Prioridad financiera ($15M).", cat: "TECH" },
-                { text: "B) Opción B: Prioridad social y propósito ($4M).", cat: "SOC" }
-            ]},
-            { id: 12, module: "Módulo 1: Impacto vs Rentabilidad", text: "Umbral de la venta: ¿Trabajarías para una empresa altamente contaminante por un sueldo alto?", options: [
-                { text: "A) Sí, la estabilidad económica familiar está primero.", cat: "TECH" },
-                { text: "B) No, mis límites éticos e impacto ambiental son intransigibles.", cat: "AGRO" }
-            ]},
-            { id: 13, module: "Módulo 1: Impacto vs Rentabilidad", text: "Fuga de Cerebros vs. Retención: ¿Qué consideras más adecuado?", options: [
-                { text: "A) Usar mi talento en Colombia ganando menos pero transformando.", cat: "SOC" },
-                { text: "B) Ir al exterior, ganar en divisa fuerte y enviar remesas.", cat: "TECH" }
-            ]},
-            { id: 14, module: "Módulo 1: Impacto vs Rentabilidad", text: "Escala de Impacto: ¿Qué proyecto te atrae más?", options: [
-                { text: "A) App para 10 millones de personas en Asia para entretenerse.", cat: "CREA" },
-                { text: "B) Sistema de purificación de agua para 10,000 personas en Chocó.", cat: "AGRO" }
-            ]},
-            { id: 15, module: "Módulo 1: Impacto vs Rentabilidad", text: "El Greenwashing: Te piden lanzar campaña engañosa sobre ecología en tu empresa.", options: [
-                { text: "A) Lanzo la campaña, priorizo conservar mi empleo y bono.", cat: "TECH" },
-                { text: "B) Renuncio o me niego por principios de integridad.", cat: "SOC" }
-            ]},
-            { id: 16, module: "Módulo 1: Impacto vs Rentabilidad", text: "¿Endeudarte para financiar una startup de energía solar rural?", options: [
-                { text: "A) Sí, asumo el riesgo por una causa con impacto.", cat: "AGRO" },
-                { text: "B) No, prefiero no comprometer la estabilidad económica.", cat: "TECH" }
-            ]},
-            { id: 17, module: "Módulo 1: Impacto vs Rentabilidad", text: "Definición de Éxito en 2035:", options: [
-                { text: "A) Libertad financiera, inversiones y viajes.", cat: "TECH" },
-                { text: "B) Reconocimiento comunitario por haber transformado un territorio.", cat: "SOC" }
-            ]},
-            { id: 18, module: "Módulo 1: Impacto vs Rentabilidad", text: "Necesidad de Salario Emocional:", options: [
-                { text: "A) Alta. Necesito ver que mi trabajo ayuda a otros.", cat: "SOC" },
-                { text: "B) Baja. Trabajo por compensación económica clara.", cat: "TECH" }
-            ]},
-            { id: 19, module: "Módulo 1: Impacto vs Rentabilidad", text: "Innovación Frugal vs. Alta Tecnología: ¿Qué te emociona más?", options: [
-                { text: "A) Robot quirúrgico de última generación para metrópolis.", cat: "TECH" },
-                { text: "B) Prótesis económica 3D para víctimas de minas en zonas rurales.", cat: "AGRO" }
-            ]},
-            { id: 20, module: "Módulo 1: Impacto vs Rentabilidad", text: "El Legado: ¿Qué frase prefieres en tu memoria?", options: [
-                { text: "A) 'Fue un visionario que construyó un imperio económico'.", cat: "TECH" },
-                { text: "B) 'Fue un defensor incansable que dejó el territorio más justo y limpio'.", cat: "SOC" }
-            ]},
-            { id: 21, module: "Módulo 1: Ritmo de Vida", text: "Día de pago preferido:", options: [
-                { text: "A) Salario fijo y prestaciones puntuales siempre.", cat: "TECH" },
-                { text: "B) Facturar por proyectos o comisión (ingresos fluctuantes).", cat: "CREA" }
-            ]},
-            { id: 22, module: "Módulo 1: Ritmo de Vida", text: "Tolerancia a la burocracia para hacer compras de trabajo:", options: [
-                { text: "A) Llenar formularios y seguir protocolos institucionales.", cat: "SOC" },
-                { text: "B) Comprar rápido en web y pedir reembolso.", cat: "TECH" }
-            ]},
-            { id: 23, module: "Módulo 1: Ritmo de Vida", text: "Manejo de un error costoso en el trabajo:", options: [
-                { text: "A) Estar en multinacional con seguros y respaldo legal.", cat: "TECH" },
-                { text: "B) En startup propia donde aprendo y respondo rápido.", cat: "CREA" }
-            ]},
-            { id: 24, module: "Módulo 1: Ritmo de Vida", text: "Vacaciones y descanso:", options: [
-                { text: "A) 15 días hábiles pagados al año con desconexión total.", cat: "SOC" },
-                { text: "B) Sin días fijos, decido cuándo parar según proyectos.", cat: "CREA" }
-            ]},
-            { id: 25, module: "Módulo 1: Ritmo de Vida", text: "Crecimiento profesional ideal:", options: [
-                { text: "A) Ruta clara y predecible: analista, coordinador, gerente.", cat: "TECH" },
-                { text: "B) Crear mi propia división o renunciar para emprender.", cat: "CREA" }
-            ]},
-            { id: 26, module: "Módulo 1: Ritmo de Vida", text: "Tamaño de equipo preferido:", options: [
-                { text: "A) Grande (500 personas) con rol hyper-específico.", cat: "TECH" },
-                { text: "B) Pequeño (5 personas) donde todos hacen de todo.", cat: "CREA" }
-            ]},
-            { id: 27, module: "Módulo 1: Ritmo de Vida", text: "Beneficios vs. Libertad:", options: [
-                { text: "A) EPS prepagada, gimnasio y fondo de empleados.", cat: "SOC" },
-                { text: "B) Libertad total de horario y ubicación.", cat: "CREA" }
-            ]},
-            { id: 28, module: "Módulo 1: Ritmo de Vida", text: "Toma de decisiones en el equipo:", options: [
-                { text: "A) Jerárquica basada en directores y datos.", cat: "TECH" },
-                { text: "B) Horizontal donde se votan las mejores ideas sin importar el cargo.", cat: "CREA" }
-            ]},
-            { id: 29, module: "Módulo 1: Ritmo de Vida", text: "Sentimiento el domingo en la noche:", options: [
-                { text: "A) Tranquilidad por rutina y estabilidad.", cat: "SOC" },
-                { text: "B) Adrenalina por los nuevos retos e incertidumbre de la semana.", cat: "CREA" }
-            ]},
-            { id: 30, module: "Módulo 1: Ritmo de Vida", text: "Tu Martes Ideal:", options: [
-                { text: "A) Horario corporativo estructurado de 8:30 a 5:30.", cat: "TECH" },
-                { text: "B) Trabajo flexible, pausas creativas e itinerante.", cat: "CREA" }
-            ]},
+<!-- ============ RESULTADOS ============ -->
+<section id="results" class="screen">
+  <div class="wrap">
+    <div class="res-head">
+      <div class="score-card">
+        <div class="donut">
+          <svg width="150" height="150"><circle cx="75" cy="75" r="62" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="donutFg" cx="75" cy="75" r="62" stroke="#fcd116" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.3,1)"/></svg>
+          <div class="pct" id="scorePct">0%</div>
+        </div>
+        <h2 id="resMsg">—</h2>
+        <div class="res-stats">
+          <div class="rs ok"><b id="stOk">0</b><span>Correctas</span></div>
+          <div class="rs bad"><b id="stBad">0</b><span>Incorrectas</span></div>
+          <div class="rs nul"><b id="stNul">0</b><span>Sin responder</span></div>
+        </div>
+      </div>
+      <div class="comp-res">
+        <h3>Desempeño por competencia</h3>
+        <div id="compBars"></div>
+        <div class="res-actions">
+          <button class="btn primary" id="btnRetry">🔄 Reintentar prueba</button>
+          <button class="btn ghost" id="btnHome">🏠 Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+    <div class="review">
+      <h3>📋 Revisión pregunta por pregunta</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</section>
 
-            // MODULO 2: Habilidades del Siglo XXI y Resiliencia
-            { id: 31, module: "Módulo 2: Colaboración con IA", text: "Prompt Ciego: La IA da un resumen genérico sobre turismo. ¿Cómo lo afinas?", options: [
-                { text: "A) Contextualizo especificando comunidad, cultura afro y estrategias territoriales.", cat: "SOC" },
-                { text: "B) Pido un código técnico en Python para procesar la lista.", cat: "TECH" }
-            ]},
-            { id: 32, module: "Módulo 2: Colaboración con IA", text: "Detector de Alucinaciones: La IA afirma un dato dudoso sobre exportaciones. Primer paso:", options: [
-                { text: "A) Verificar con fuentes oficiales (DANE, Ministerios) antes de difundir.", cat: "TECH" },
-                { text: "B) Aceptar el dato si la redacción es convincente.", cat: "CREA" }
-            ]},
-            { id: 33, module: "Módulo 2: Colaboración con IA", text: "Sesgo Algorítmico: La IA descarta candidatos de ciudades intermedias.", options: [
-                { text: "A) Reconfigurar el prompt removiendo variables geográficas e inyectando diversidad.", cat: "SOC" },
-                { text: "B) Dejar de usar la IA y hacerlo manualmente.", cat: "AGRO" }
-            ]},
-            { id: 34, module: "Módulo 2: Colaboración con IA", text: "Síntesis de Crisis: Recibes 50 correos con reclamos. Acción con IA:", options: [
-                { text: "A) Estructurar prompt para clasificar en 3 categorías de riesgo y redactar respuesta empática.", cat: "TECH" },
-                { text: "B) Responder uno por uno de forma manual.", cat: "SOC" }
-            ]},
-            { id: 35, module: "Módulo 2: Colaboración con IA", text: "El Toque Humano: El texto de IA sobre el río Magdalena suena robótico.", options: [
-                { text: "A) Agregar modismos, historia oral local y sensibilidad cultural.", cat: "CREA" },
-                { text: "B) Cambiar solo el formato de texto.", cat: "TECH" }
-            ]},
-            { id: 36, module: "Módulo 2: Colaboración con IA", text: "Privacidad de Datos: Subirás notas de un colegio a un chat de IA.", options: [
-                { text: "A) Anonimizar totalmente nombres, identificaciones e instituciones por Ley de Datos.", cat: "TECH" },
-                { text: "B) Subir el archivo completo tal cual.", cat: "CREA" }
-            ]},
-            { id: 37, module: "Módulo 2: Colaboración con IA", text: "Iteración Creativa: La IA te da ideas clichés sobre reciclaje.", options: [
-                { text: "A) Cambiar de rol a la IA ('Actúa como un líder ambiental juvenil') y usar restricciones.", cat: "CREA" },
-                { text: "B) Repetir el mismo prompt varias veces.", cat: "TECH" }
-            ]},
-            { id: 38, module: "Módulo 2: Colaboración con IA", text: "Selección de Herramienta para mapear pobreza urbana:", options: [
-                { text: "A) Herramientas de análisis de datos y procesamiento geoespacial.", cat: "TECH" },
-                { text: "B) Generador de imágenes artísticas.", cat: "CREA" }
-            ]},
-            { id: 39, module: "Módulo 2: Colaboración con IA", text: "Dilema de Plagio: Un ensayo resulta 90% generado por IA.", options: [
-                { text: "A) Dialogar sobre la diferencia entre co-creación ética y plagio de pensamiento.", cat: "SOC" },
-                { text: "B) Ignorar la situación.", cat: "CREA" }
-            ]},
-            { id: 40, module: "Módulo 2: Colaboración con IA", text: "El Abogado del Diablo: IA da un plan perfecto para autos eléctricos.", options: [
-                { text: "A) Pedir explícitamente a la IA identificar 3 fallas de infraestructura local y riesgos.", cat: "TECH" },
-                { text: "B) Ejecutar el plan directamente.", cat: "AGRO" }
-            ]},
-            // 41-70 en Modulo 2 (Adaptabilidad, Inteligencia Emocional, Sistémico)
-            { id: 41, module: "Módulo 2: Resiliencia", text: "El Fallo en Vivo: Tu demo de Realidad Virtual se congela ante jurados.", options: [
-                { text: "A) Mantener la calma, explicar la arquitectura del sistema verbalmente y continuar.", cat: "TECH" },
-                { text: "B) Paralizarse o disculparse reiteradamente.", cat: "SOC" }
-            ]},
-            { id: 42, module: "Módulo 2: Resiliencia", text: "Cambio de Reglas: Se prohíbe el modelo de tu app por nuevas leyes.", options: [
-                { text: "A) Evaluar pivotar el modelo de negocio hacia un nicho permitido.", cat: "CREA" },
-                { text: "B) Abandonar el proyecto.", cat: "SOC" }
-            ]},
-            { id: 43, module: "Módulo 2: Resiliencia", text: "Recursos Recortados: Presupuesto recortado al 50% antes del evento.", options: [
-                { text: "A) Priorizar las actividades esenciales de mayor impacto y renegociar.", cat: "SOC" },
-                { text: "B) Cancelar el evento por completo.", cat: "TECH" }
-            ]},
-            { id: 44, module: "Módulo 2: Resiliencia", text: "Obsolescencia Rápida: Tu lenguaje de programación aprendido queda automatizado por IA.", options: [
-                { text: "A) Reenfocarme en arquitectura, resolución de problemas y lógica superior.", cat: "TECH" },
-                { text: "B) Cambiar de carrera totalmente.", cat: "CREA" }
-            ]},
-            { id: 45, module: "Módulo 2: Resiliencia", text: "Cliente Furioso insulta por un malentendido propio.", options: [
-                { text: "A) Escuchar con empatía, mantener la firmeza respetuosa y enfocar en soluciones.", cat: "SOC" },
-                { text: "B) Engancharse en una discusión verbal.", cat: "CREA" }
-            ]},
-            { id: 46, module: "Módulo 2: Resiliencia", text: "Cambio de Equipo: Te pasan a un grupo con líder estricto.", options: [
-                { text: "A) Adaptarme con humildad, comprender la dinámica y aportar valor de forma proactiva.", cat: "SOC" },
-                { text: "B) Generar confrontación por el liderazgo.", cat: "TECH" }
-            ]},
-            { id: 47, module: "Módulo 2: Resiliencia", text: "Error Costoso: Por tu descuido se pierde un contrato.", options: [
-                { text: "A) Asumir la culpa directamente, presentar plan de contingencia y protocolo futuro.", cat: "TECH" },
-                { text: "B) Ocultar la causa o culpar a un tercero.", cat: "CREA" }
-            ]},
-            { id: 48, module: "Módulo 2: Resiliencia", text: "Sobrecarga de Éxito: Tu emprendimiento viraliza y excede tu capacidad.", options: [
-                { text: "A) Transparentar tiempos con clientes, priorizar entregas y pedir apoyo logístico.", cat: "CREA" },
-                { text: "B) Ignorar los mensajes de reclamo.", cat: "SOC" }
-            ]},
-            { id: 49, module: "Módulo 2: Resiliencia", text: "Feedback Destructivo sobre tu idea de negocio:", options: [
-                { text: "A) Filtrar objetivamente qué sirve para mejorar la propuesta y desechar lo destructivo.", cat: "CREA" },
-                { text: "B) Desanimarse y desechar la idea completamente.", cat: "SOC" }
-            ]},
-            { id: 50, module: "Módulo 2: Resiliencia", text: "El Plan B Falla: Trabajar y estudiar resulta extenuante.", options: [
-                { text: "A) Reestructurar horarios, expectativas y negociar condiciones antes de renunciar.", cat: "SOC" },
-                { text: "B) Abandonar ambas metas de inmediato.", cat: "TECH" }
-            ]},
-            { id: 51, module: "Módulo 2: Inteligencia Emocional", text: "Malentendido Digital por texto seco de un colega peruano.", options: [
-                { text: "A) Asumir buena fe, pedir una llamada breve y aclarar puntos técnicos.", cat: "SOC" },
-                { text: "B) Tomarlo como ataque personal y responder agresivamente.", cat: "CREA" }
-            ]},
-            { id: 52, module: "Módulo 2: Inteligencia Emocional", text: "Fatiga de Cámara: Colega brillante no prende cámara ni habla en reuniones.", options: [
-                { text: "A) Contactarlo por privado con empatía para entender su estilo sin presionar.", cat: "SOC" },
-                { text: "B) Reportarlo por falta de compromiso.", cat: "TECH" }
-            ]},
-            { id: 53, module: "Módulo 2: Inteligencia Emocional", text: "Choque de Tiempos con comunidad indígena del Cauca:", options: [
-                { text: "A) Mediador cultural: equilibrar tiempos de comunidad con entregables corporativos.", cat: "SOC" },
-                { text: "B) Imponer las fechas límites inflexibles de la capital.", cat: "TECH" }
-            ]},
-            { id: 54, module: "Módulo 2: Inteligencia Emocional", text: "El Roba-Créditos presenta tu idea en público como suya.", options: [
-                { text: "A) Complementar la idea en vivo con detalles y hablar en privado después.", cat: "SOC" },
-                { text: "B) Interrumpir y acusarlo abiertamente de plagio.", cat: "CREA" }
-            ]},
-            { id: 55, module: "Módulo 2: Inteligencia Emocional", text: "Onboarding Inclusivo para integrante de provincia intimidado:", options: [
-                { text: "A) Asignarle un mentor, validar sus aportes y generar espacio seguro.", cat: "SOC" },
-                { text: "B) Exigirle que se adapte al ritmo del equipo por su cuenta.", cat: "TECH" }
-            ]},
-            { id: 56, module: "Módulo 2: Inteligencia Emocional", text: "Conflicto Asíncrono pasivo-agresivo en documentos compartidos.", options: [
-                { text: "A) Detener los comentarios escritos y convocar a llamada de conciliación.", cat: "SOC" },
-                { text: "B) Borrar los comentarios sin avisar.", cat: "CREA" }
-            ]},
-            { id: 57, module: "Módulo 2: Inteligencia Emocional", text: "Crisis Personal de compañero (depresión severa):", options: [
-                { text: "A) Brindar apoyo humano, articular con el equipo para cubrir tareas y sugerir ayuda.", cat: "SOC" },
-                { text: "B) Exigirle cumplimiento de sus tareas obligatorias.", cat: "TECH" }
-            ]},
-            { id: 58, module: "Módulo 2: Inteligencia Emocional", text: "Barrera del Idioma con proveedor internacional:", options: [
-                { text: "A) Implementar diagramas visuales, resúmenes escritos y lenguaje claro.", cat: "TECH" },
-                { text: "B) Hablar más fuerte en español.", cat: "CREA" }
-            ]},
-            { id: 59, module: "Módulo 2: Inteligencia Emocional", text: "Feedback a un Amigo cuyo trabajo fue de baja calidad:", options: [
-                { text: "A) Dar retroalimentación objetiva enfocada en el trabajo sin dañar la amistad.", cat: "SOC" },
-                { text: "B) Aprobar el trabajo de mala calidad para no incomodarlo.", cat: "CREA" }
-            ]},
-            { id: 60, module: "Módulo 2: Inteligencia Emocional", text: "Agotamiento del Equipo por sobretrabajo:", options: [
-                { text: "A) Proponer espacio de pausa activa, escuchar preocupaciones y ajustar cargas.", cat: "SOC" },
-                { text: "B) Exigir mayor velocidad de entrega.", cat: "TECH" }
-            ]},
-            { id: 61, module: "Módulo 2: Pensamiento Sistémico", text: "Efectos de Movilidad Eléctrica masiva:", options: [
-                { text: "A) Aumento de demanda en red eléctrica y reto ambiental por desecho de baterías.", cat: "AGRO" },
-                { text: "B) Cero impacto secundario.", cat: "TECH" }
-            ]},
-            { id: 62, module: "Módulo 2: Pensamiento Sistémico", text: "Efecto TikTok en turismo de un pueblo patrimonio:", options: [
-                { text: "A) Gentrificación, sobrepresión de servicios e impacto ambiental en el territorio.", cat: "SOC" },
-                { text: "B) Enriquecimiento automático de todos los habitantes.", cat: "CREA" }
-            ]},
-            { id: 63, module: "Módulo 2: Pensamiento Sistémico", text: "La Paradoja del Litio para la transición energética:", options: [
-                { text: "A) Integración de tecnología de extracción limpia con consulta a comunidades.", cat: "AGRO" },
-                { text: "B) Extraer masivamente sin importar el agua.", cat: "TECH" }
-            ]},
-            { id: 64, module: "Módulo 2: Pensamiento Sistémico", text: "Automatización Agrícola en el campo boyacense:", options: [
-                { text: "A) Diseñar plan de capacitación en tecnologías para la mano de obra local.", cat: "AGRO" },
-                { text: "B) Reemplazar a todos los trabajadores sin alternativa.", cat: "TECH" }
-            ]},
-            { id: 65, module: "Módulo 2: Pensamiento Sistémico", text: "Gentrificación Digital por llegada de nómadas globales:", options: [
-                { text: "A) Implementar políticas de regulación de arriendos y protección cultural.", cat: "SOC" },
-                { text: "B) Dejar que el mercado actúe libremente.", cat: "CREA" }
-            ]},
-            { id: 66, module: "Módulo 2: Pensamiento Sistémico", text: "Fin del Bono de Reforestación a campesinos en 3 años:", options: [
-                { text: "A) Crear cadenas sostenibles (ecoturismo, productos forestales no maderables).", cat: "AGRO" },
-                { text: "B) Volver a la tala de árboles.", cat: "SOC" }
-            ]},
-            { id: 67, module: "Módulo 2: Pensamiento Sistémico", text: "Educación 100% impartida por IA:", options: [
-                { text: "A) Riesgo de pérdida de habilidades sociales; requiere proyectos comunitarios presenciales.", cat: "SOC" },
-                { text: "B) Sistema perfecto sin falencias.", cat: "TECH" }
-            ]},
-            { id: 68, module: "Módulo 2: Pensamiento Sistémico", text: "Prohibición de Apps de Domicilio:", options: [
-                { text: "A) Crear cooperativas digitales con protección social para repartidores.", cat: "SOC" },
-                { text: "B) Volver al teléfono fijo sin tecnología.", cat: "CREA" }
-            ]},
-            { id: 69, module: "Módulo 2: Pensamiento Sistémico", text: "Escasez Hídrica en el Caribe y economía informal:", options: [
-                { text: "A) Crear red comunitaria de suministro priorizando pequeños comerciantes e higiene.", cat: "SOC" },
-                { text: "B) Vender agua embotellada a precios elevados.", cat: "TECH" }
-            ]},
-            { id: 70, module: "Módulo 2: Pensamiento Sistémico", text: "Basura Electrónica e importación tecnológica:", options: [
-                { text: "A) Diseñar industria de economía circular y minería urbana de componentes.", cat: "AGRO" },
-                { text: "B) Arrojar los componentes en rellenos sanitarios.", cat: "TECH" }
-            ]},
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3>¿Finalizar la prueba?</h3>
+    <p id="modalMsg"></p>
+    <div class="modal-btns">
+      <button class="btn ghost" id="btnModalReview">Seguir revisando</button>
+      <button class="btn warn" id="btnModalFinish">Finalizar ahora</button>
+    </div>
+  </div>
+</div>
 
-            // MODULO 3: Áreas Vocacionales Específicas
-            { id: 71, module: "Módulo 3: Bioeconomía y Territorio", text: "¿Qué tanto te atrae trabajar al aire libre, en fincas, selvas o parques naturales?", options: [
-                { text: "A) Me apasiona enormemente el trabajo de campo y la naturaleza.", cat: "AGRO" },
-                { text: "B) Prefiero los entornos urbanos y de oficina.", cat: "TECH" }
-            ]},
-            { id: 72, module: "Módulo 3: Bioeconomía y Territorio", text: "Interés en biotecnología y genética para cultivos ante el cambio climático:", options: [
-                { text: "A) Muy interesado en la ciencia biológica aplicada.", cat: "AGRO" },
-                { text: "B) Poco interés en temas agro/biológicos.", cat: "CREA" }
-            ]},
-            { id: 73, module: "Módulo 3: Bioeconomía y Territorio", text: "Integrar saberes ancestrales de comunidades con ciencia moderna:", options: [
-                { text: "A) Fundamental para el desarrollo de soluciones sostenibles.", cat: "AGRO" },
-                { text: "B) Prefiero guiarme únicamente por la tecnología occidental.", cat: "TECH" }
-            ]},
-            { id: 74, module: "Módulo 3: Bioeconomía y Territorio", text: "Disposición a vivir en regiones apartadas (Amazonía, Orinoquía, Pacífico):", options: [
-                { text: "A) Totalmente dispuesto si el impacto del proyecto lo vale.", cat: "AGRO" },
-                { text: "B) No, me mantengo en grandes metrópolis.", cat: "TECH" }
-            ]},
-            { id: 75, module: "Módulo 3: Bioeconomía y Territorio", text: "Motivación principal entre biotecnología vegetal vs logística de exportación:", options: [
-                { text: "A) Descubrir moléculas y soluciones naturales sustentables.", cat: "AGRO" },
-                { text: "B) Optimización de cadenas de suministro comerciales.", cat: "TECH" }
-            ]},
-            { id: 76, module: "Módulo 3: Bioeconomía y Territorio", text: "Plaga en cultivo de aguacate en Antioquia. ¿Qué prefieres?", options: [
-                { text: "A) Volar drones con sensores multiespectrales.", cat: "TECH" },
-                { text: "B) Secuenciar el ADN de la plaga para crear biocontrolador natural.", cat: "AGRO" },
-                { text: "C) Diseñar modelo de negocio asociativo para campesinos.", cat: "SOC" }
-            ]},
-            { id: 77, module: "Módulo 3: Bioeconomía y Territorio", text: "Escasez hídrica en La Guajira. ¿En qué enfocarías tu esfuerzo?", options: [
-                { text: "A) Diseñar sistemas de captación de agua e ingeniería de riego.", cat: "AGRO" },
-                { text: "B) Trabajar con la comunidad Wayúu para gestión comunitaria justa.", cat: "SOC" }
-            ]},
-            { id: 78, module: "Módulo 3: Bioeconomía y Territorio", text: "Excedente de fruta nativa amazónica:", options: [
-                { text: "A) Extraer principios activos para cosmética/superalimentos.", cat: "AGRO" },
-                { text: "B) Crear marca de comercio justo con mujeres recolectoras.", cat: "SOC" }
-            ]},
-            { id: 79, module: "Módulo 3: Bioeconomía y Territorio", text: "Fauna y flora fascinante:", options: [
-                { text: "A) Mapear deforestación con satélites e IA.", cat: "TECH" },
-                { text: "B) Estudiar biología de campo y especies endémicas.", cat: "AGRO" }
-            ]},
-            { id: 80, module: "Módulo 3: Bioeconomía y Territorio", text: "Tu legado esperado:", options: [
-                { text: "A) 'Hacer de Colombia la potencia alimentaria limpia del mundo'.", cat: "AGRO" },
-                { text: "B) 'Convertir la biodiversidad en fuente de biotecnología mundial'.", cat: "AGRO" }
-            ]},
-            { id: 81, module: "Módulo 3: Tecnología y Sociedad", text: "¿Qué tanto disfrutas resolver acertijos lógicos y patrones matemáticos?", options: [
-                { text: "A) Me encanta encontrar la lógica detrás de los problemas.", cat: "TECH" },
-                { text: "B) Prefiero actividades creativas o de contacto social.", cat: "CREA" }
-            ]},
-            { id: 82, module: "Módulo 3: Tecnología y Sociedad", text: "Frustración ante trámites burocráticos no digitalizados:", options: [
-                { text: "A) Alta. Deseo automatizar y digitalizar procesos.", cat: "TECH" },
-                { text: "B) Baja/Indiferente.", cat: "SOC" }
-            ]},
-            { id: 83, module: "Módulo 3: Tecnología y Sociedad", text: "Interés en entrenar Inteligencia Artificial sin sesgos:", options: [
-                { text: "A) Fascinado por el funcionamiento interno de la IA.", cat: "TECH" },
-                { text: "B) Solo me interesa usar la IA como usuario final.", cat: "CREA" }
-            ]},
-            { id: 84, module: "Módulo 3: Tecnología y Sociedad", text: "Aprendizaje autodidacta tecnológico (tutoriales, GitHub, foros):", options: [
-                { text: "A) Muy cómodo aprendiendo tecnología por mi cuenta.", cat: "TECH" },
-                { text: "B) Prefiero aprendizaje presencial y guiado.", cat: "SOC" }
-            ]},
-            { id: 85, module: "Módulo 3: Tecnología y Sociedad", text: "Preocupación por ciberseguridad y privacidad de datos:", options: [
-                { text: "A) Muy alta; me atrae la protección de sistemas digitales.", cat: "TECH" },
-                { text: "B) Moderada/Baja.", cat: "CREA" }
-            ]},
-            { id: 86, module: "Módulo 3: Tecnología y Sociedad", text: "Tráfico en metrópolis: ¿Cómo aportarías?", options: [
-                { text: "A) Algoritmo de IA para semáforos inteligente en tiempo real.", cat: "TECH" },
-                { text: "B) App gamificada para incentivar el transporte público.", cat: "CREA" },
-                { text: "C) Reforma de políticas públicas de movilidad urbana.", cat: "SOC" }
-            ]},
-            { id: 87, module: "Módulo 3: Tecnología y Sociedad", text: "Brecha digital en colegio rural sin internet estable:", options: [
-                { text: "A) Diseñar servidor e intranet local auto-actualizable.", cat: "TECH" },
-                { text: "B) Gestionar conectividad satelital e infraestructura.", cat: "SOC" }
-            ]},
-            { id: 88, module: "Módulo 3: Tecnología y Sociedad", text: "Ataque de Ransomware a un hospital:", options: [
-                { text: "A) Hackeo ético y ciberseguridad preventiva.", cat: "TECH" },
-                { text: "B) Arquitectura de nube y restauración de bases de datos.", cat: "TECH" }
-            ]},
-            { id: 89, module: "Módulo 3: Tecnología y Sociedad", text: "Impacto de la IA en tu futuro trabajo:", options: [
-                { text: "A) Ser el profesional que crea y optimiza modelos de IA.", cat: "TECH" },
-                { text: "B) Usar la IA para potenciar mi liderazgo y estrategia.", cat: "CREA" }
-            ]},
-            { id: 90, module: "Módulo 3: Tecnología y Sociedad", text: "Tu entorno ideal en 5 años:", options: [
-                { text: "A) Startup tecnológica global con desarrollo de software.", cat: "TECH" },
-                { text: "B) Liderando transformación digital pública en MinTIC.", cat: "SOC" }
-            ]},
-            { id: 91, module: "Módulo 3: Economía Creativa", text: "¿Qué tanto disfrutas contar historias (videos, diseño, escritura)?", options: [
-                { text: "A) Me apasiona el storytelling y la producción creativa.", cat: "CREA" },
-                { text: "B) Prefiero datos duros e ingeniería.", cat: "TECH" }
-            ]},
-            { id: 92, module: "Módulo 3: Economía Creativa", text: "Atracción por la estética visual, cine, videojuegos o Realidad Virtual:", options: [
-                { text: "A) Alta fascinación por el arte digital y narrativas visuales.", cat: "CREA" },
-                { text: "B) Bajo interés en temas de diseño.", cat: "AGRO" }
-            ]},
-            { id: 93, module: "Módulo 3: Economía Creativa", text: "Atención al detalle en empaques, diseño UI/UX y tiendas:", options: [
-                { text: "A) Constantemente analizo la experiencia estética y de usuario.", cat: "CREA" },
-                { text: "B) Me enfoco en la utilidad práctica únicamente.", cat: "TECH" }
-            ]},
-            { id: 94, module: "Módulo 3: Economía Creativa", text: "Interés por tendencias en redes sociales y viralidad:", options: [
-                { text: "A) Me atrae entender la psicología de audiencias y redes.", cat: "CREA" },
-                { text: "B) Indiferente a las redes sociales.", cat: "AGRO" }
-            ]},
-            { id: 95, module: "Módulo 3: Economía Creativa", text: "Preferencia por proyectos abiertos sin solución única:", options: [
-                { text: "A) Prefiero la libertad creativa donde hay múltiples respuestas.", cat: "CREA" },
-                { text: "B) Prefiero problemas lógicos con una sola respuesta exacta.", cat: "TECH" }
-            ]},
-            { id: 96, module: "Módulo 3: Economía Creativa", text: "Atraer turismo sostenible en San Andrés:", options: [
-                { text: "A) Experiencia en Realidad Virtual inmersiva (VR).", cat: "CREA" },
-                { text: "B) Campaña transmedia, podcasts y relatos locales.", cat: "CREA" }
-            ]},
-            { id: 97, module: "Módulo 3: Economía Creativa", text: "Lanzamiento de álbum musical internacional:", options: [
-                { text: "A) Diseñar la identidad visual, escenografía y vestuario.", cat: "CREA" },
-                { text: "B) Marketing digital y analítica de datos en Spotify/YouTube.", cat: "CREA" }
-            ]},
-            { id: 98, module: "Módulo 3: Economía Creativa", text: "Promoción de parque arqueológico de San Agustín:", options: [
-                { text: "A) Crear un videojuego interactivo de exploración.", cat: "CREA" },
-                { text: "B) Documental interactivo de producción audiovisual.", cat: "CREA" }
-            ]},
-            { id: 99, module: "Módulo 3: Economía Creativa", text: "Marca de Moda Sostenible:", options: [
-                { text: "A) Diseño textil con materiales reciclados y tintes naturales.", cat: "CREA" },
-                { text: "B) Plataforma digital de economía circular e intercambio.", cat: "TECH" }
-            ]},
-            { id: 100, module: "Módulo 3: Economía Creativa", text: "Tu superpoder principal:", options: [
-                { text: "A) Materializar conceptos e ideas en productos visuales/estéticos.", cat: "CREA" },
-                { text: "B) Conectar con emociones de personas a través de mensajes.", cat: "SOC" }
-            ]}
-        ];
+<footer>
+  <div class="in">Material de práctica basado en el <b>Cuadernillo de preguntas — Módulo de Razonamiento Cuantitativo, Saber Pro 2018 © Icfes</b>. Todo el contenido es propiedad del Icfes; su uso está autorizado únicamente con fines académicos. Calle 26 N.° 69-76, Bogotá, D. C., Colombia · www.icfes.gov.co</div>
+</footer>
 
-        // Mapeo de carreras por perfil vocacional
-        const careerCatalog = {
-            AGRO: [
-                { name: "Ingeniería Agronómica / Agrotech", desc: "Especialista en modernización del campo, uso de drones, sensores y cultivos sostenibles ante el cambio climático." },
-                { name: "Biotecnología & Biología Ambiental", desc: "Investigación de biodiversidad, desarrollo de biocontroladores y aprovechamiento de moléculas naturales." },
-                { name: "Administración de Empresas Agropecuarias", desc: "Gestión de modelos asociativos, logística y exportación de productos del campo colombiano." }
-            ],
-            TECH: [
-                { name: "Ingeniería de Software / Ciencia de Datos / IA", desc: "Diseño de algoritmos, entrenamiento de modelos inteligentes y solución de problemas complejos con código." },
-                { name: "Ciberseguridad & Infraestructura Cloud", desc: "Protección de datos institucionales, hackeo ético y mantenimiento de redes informáticas globales." },
-                { name: "Ingeniería Mecatrónica & Robótica", desc: "Desarrollo de automatización industrial, hardware avanzado y sistemas inteligentes." }
-            ],
-            CREA: [
-                { name: "Diseño interactivo, UX/UI & Multimedia", desc: "Creación de experiencias digitales centradas en el usuario, aplicaciones y entornos web de última generación." },
-                { name: "Diseño y Desarrollo de Videojuegos / AR & VR", desc: "Modelado 3D, entornos virtuales y narrativas interactivas para entretenimiento y educación." },
-                { name: "Marketing Digital & Comunicación Transmedia", desc: "Estrategias de posicionamiento en plataformas digitales, analítica de audiencias y producción de contenidos." }
-            ],
-            SOC: [
-                { name: "Gestión Pública & Políticas Públicas", desc: "Liderazgo en entidades gubernamentales, minería de soluciones para problemas comunitarios y desarrollo regional." },
-                { name: "Trabajo Social & Sociología Territorial", desc: "Acompañamiento a comunidades rurales/urbanas, mediación cultural y programas de inclusión social." },
-                { name: "Gerencia de ONGs & Proyectos de Impacto", desc: "Administración de recursos internacionales, desarrollo sostenible y proyectos comunitarios." }
-            ]
-        };
+<script>
+/* ================= DATOS ================= */
+var fmtN = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
+var fmtDec = function(v){ return v.toFixed(2).replace('.',','); };
 
-        let currentQuestion = 0;
-        let userAnswers = {};
-        let studentName = "";
+var COMPS = {
+  I:{name:'Interpretación', cls:'qc-I', color:'#003893'},
+  A:{name:'Argumentación', cls:'qc-A', color:'#ce1126'},
+  F:{name:'Formulación y ejecución', cls:'qc-F', color:'#148a52'}
+};
 
-        function startTest() {
-            const inputName = document.getElementById('student-name-input').value.trim();
-            if(!inputName) {
-                alert("Por favor, ingresa tu nombre completo.");
-                return;
-            }
-            studentName = inputName;
-            document.getElementById('user-display').innerText = "Estudiante: " + studentName;
-            document.getElementById('welcome-modal').classList.add('hidden');
-            document.getElementById('test-screen').classList.remove('hidden');
+/* ---------- Contextos ---------- */
+var YEARS=[2001,2002,2003,2004,2005,2006,2007,2008,2009,2010];
+var MAG=[
+ ['5,0 – 5,9',[1224,1201,1203,1514,1693,1712,2074,1768,1832,1944],16165],
+ ['6,0 – 6,9',[121,127,140,141,140,142,121,168,151,151],1459],
+ ['7,0 – 7,9',[15,13,14,14,10,9,15,12,21,21],143],
+ ['8,0 – 8,9',[1,0,1,1,1,2,1,0,1,1],12]
+];
+var YT=[3362,3343,3361,3674,3849,3871,3362,3956,4014,4127];
 
-            renderNavGrid();
-            loadQuestion(0);
-        }
+function sismosHTML(){
+  var h='<p>La tabla muestra el total de sismos registrados en el planeta durante la primera década del siglo XXI y la distribución de aquellos con magnitud mayor a 5,0.</p><div class="tbl-wrap"><table class="data"><tr><th>Magnitud</th>';
+  YEARS.forEach(function(y){h+='<th>'+y+'</th>';});
+  h+='<th>Total</th></tr>';
+  MAG.forEach(function(r){
+    h+='<tr><td>'+r[0]+'</td>';
+    r[1].forEach(function(v){h+='<td>'+fmtN(v)+'</td>';});
+    h+='<td><b>'+fmtN(r[2])+'</b></td></tr>';
+  });
+  h+='<tr class="tot"><td>Total por año (*)</td>';
+  YT.forEach(function(v){h+='<td>'+fmtN(v)+'</td>';});
+  h+='<td>'+fmtN(36919)+'</td></tr></table></div>';
+  h+='<p class="note">(*) Incluye datos del número de sismos con magnitud inferior a 5,0.</p>';
+  /* gráfica de barras: total por año */
+  var W=640,H=230,pL=44,pB=30,pT=26,max=4500,bw=44,gap=(W-pL-16-10*bw)/9;
+  h+='<svg class="chart" viewBox="0 0 '+W+' '+H+'">';
+  [0,1500,3000,4500].forEach(function(g){
+    var y=H-pB-(g/max)*(H-pB-pT);
+    h+='<line x1="'+pL+'" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="#e2e8f4"/>';
+    h+='<text x="'+(pL-6)+'" y="'+(y+4)+'" font-size="10" text-anchor="end" fill="#5b6b85">'+fmtN(g)+'</text>';
+  });
+  YT.forEach(function(v,i){
+    var x=pL+8+i*(bw+gap), y=H-pB-(v/max)*(H-pB-pT);
+    h+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+(H-pB-y)+'" rx="4"/>';
+    h+='<text x="'+(x+bw/2)+'" y="'+(y-6)+'" font-size="10" text-anchor="middle" font-weight="700">'+fmtN(v)+'</text>';
+    h+='<text x="'+(x+bw/2)+'" y="'+(H-10)+'" font-size="10" text-anchor="middle" fill="#5b6b85">'+YEARS[i]+'</text>';
+  });
+  h+='<text x="'+(W/2)+'" y="14" font-size="11" text-anchor="middle" fill="#5b6b85">Total de sismos por año</text></svg>';
+  return h;
+}
 
-        function renderNavGrid() {
-            const grid = document.getElementById('question-grid');
-            grid.innerHTML = '';
-            questions.forEach((q, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'nav-btn';
-                btn.id = `nav-${index}`;
-                btn.innerText = index + 1;
-                btn.onclick = () => loadQuestion(index);
-                grid.appendChild(btn);
-            });
-        }
+function testamentoHTML(){
+  return '<p>Antes de fallecer, la señora Antonia organizará su testamento en el que hereda a sus sobrinos y a los hijos de estos, pues son sus familiares más cercanos.</p>'+
+  '<div class="assets"><div class="asset">🏠 Casa<span>Valor actual: $240.000.000</span></div><div class="asset">🏢 Porcentaje en un apartamento<span>Valor actual: $160.000.000</span></div></div>'+
+  '<div class="tree"><div class="tree-root">Tía Antonia</div><div class="tree-v"></div>'+
+  '<div class="tree-row">'+
+  '<div class="branch"><div class="node dead">Beatriz<span>✝ fallecida</span></div><div class="kids"><span class="kid">Patricia</span><span class="kid">Jaime</span></div></div>'+
+  '<div class="branch"><div class="node">Jacinto</div></div>'+
+  '<div class="branch"><div class="node dead">Antonio<span>✝ fallecido</span></div><div class="kids"><span class="kid">Juan</span></div></div>'+
+  '<div class="branch"><div class="node">Blanca</div><div class="kids"><span class="kid">Teresa</span></div></div>'+
+  '<div class="branch"><div class="node">Héctor</div><div class="kids"><span class="kid">Bernardo</span></div></div>'+
+  '</div></div>'+
+  '<div class="quote">«El valor que me corresponde en cada uno de los bienes en los que tengo participación debe distribuirse en partes iguales entre mis cinco sobrinos. El dinero correspondiente a cada sobrino ya fallecido debe distribuirse en partes iguales entre los hijos que este haya tenido.» <br><b>— Fragmento del testamento</b></div>';
+}
 
-        function loadQuestion(index) {
-            currentQuestion = index;
-            const q = questions[index];
+var HORAS=['8 a.m. a 9 a.m.','9 a.m. a 10 a.m.','10 a.m. a 11 a.m.','11 a.m. a 12 m.','12 m. a 1 p.m.','1 p.m. a 2 p.m.','4 p.m. a 5 p.m.','5 p.m. a 6 p.m.','6 p.m. a 7 p.m.'];
+var OCC={L:[1,2,6,7,8],M:[0,3,4,5],Mc:[2,6,7,8],J:[0,1],V:[4,5],S:[0,2]};
+function pilatesHTML(){
+  var h='<p>Un instructor de pilates tiene un estudio con los equipos necesarios para entrenamiento personalizado. La <b>Tabla 1</b> muestra sesiones, total de clases y costo mensual. La <b>Tabla 2</b> muestra, en gris, los momentos del día en los que ya tiene clase cada semana.</p>';
+  h+='<div class="tbl-wrap"><table class="data" style="min-width:340px"><tr><th>No. sesiones / semana</th><th>No. clases al mes</th><th>Costo mensual ($)</th></tr>';
+  h+='<tr><td>2</td><td>8</td><td>280.000</td></tr><tr><td>3</td><td>12</td><td>384.000</td></tr><tr><td>4</td><td>16</td><td>480.000</td></tr></table></div>';
+  h+='<div class="tbl-wrap"><table class="data" style="min-width:520px"><tr><th>Tabla 2 · Horario</th><th>L</th><th>M</th><th>Mc</th><th>J</th><th>V</th><th>S</th></tr>';
+  HORAS.forEach(function(hr,i){
+    h+='<tr><td>'+hr+'</td>';
+    ['L','M','Mc','J','V','S'].forEach(function(d){
+      h+= OCC[d].indexOf(i)>-1 ? '<td class="occ">●</td>' : '<td style="text-align:center"></td>';
+    });
+    h+='</tr>';
+  });
+  h+='</table></div><p class="note">● = momento del día con clase asignada (gris en el cuadernillo).</p>';
+  return h;
+}
 
-            document.getElementById('module-title').innerText = q.module;
-            document.getElementById('question-text').innerText = `${q.id}. ${q.text}`;
+function vialHTML(){
+  var vals=[109.68,108.96,110.95,135.10,166.36,195.77,194.39], yrs=[1996,1997,1998,1999,2000,2001,2002];
+  var W=640,H=300,pL=46,pB=34,pT=30,max=200,bw=52,gap=(W-pL-16-7*bw)/6;
+  var h='<p>La gráfica muestra la inversión que hizo un país, en temas de seguridad vial, durante 7 años.</p><svg class="chart" viewBox="0 0 '+W+' '+H+'">';
+  [0,50,100,150,200].forEach(function(g){
+    var y=H-pB-(g/max)*(H-pB-pT);
+    h+='<line x1="'+pL+'" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="#e2e8f4"/><text x="'+(pL-6)+'" y="'+(y+4)+'" font-size="10" text-anchor="end" fill="#5b6b85">'+g+'</text>';
+  });
+  vals.forEach(function(v,i){
+    var x=pL+8+i*(bw+gap), y=H-pB-(v/max)*(H-pB-pT);
+    h+='<rect class="bar" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+(H-pB-y)+'" rx="4"/>';
+    h+='<text x="'+(x+bw/2)+'" y="'+(y-7)+'" font-size="11" text-anchor="middle" font-weight="700">'+fmtDec(v)+'</text>';
+    h+='<text x="'+(x+bw/2)+'" y="'+(H-12)+'" font-size="11" text-anchor="middle" fill="#5b6b85">'+yrs[i]+'</text>';
+  });
+  h+='<text x="'+(W/2)+'" y="14" font-size="11" text-anchor="middle" fill="#5b6b85">Inversión en seguridad (millones de euros)</text></svg>';
+  h+='<p class="note">Tomado de elmundo.es, junio de 2003.</p>';
+  return h;
+}
 
-            const optionsBox = document.getElementById('options-box');
-            optionsBox.innerHTML = '';
+function reciclajeHTML(){
+  return '<p>En una ciudad se producen en promedio <b>600 toneladas diarias</b> de residuos domésticos, de las cuales el <b>25%</b> corresponde a papel y cartón, materiales fácilmente reciclables. Además, por cada tonelada de papel y cartón que se recicla:</p>'+
+  '<div class="assets"><div class="asset">🌳 Se evita la tala de<span>17 árboles adultos</span></div><div class="asset">🛢️ Se ahorran<span>140 litros de petróleo</span></div><div class="asset">💧 Se ahorran<span>50.000 litros de agua</span></div></div>'+
+  '<p class="note">Tomado y adaptado de papelesecologicos.com</p>';
+}
 
-            q.options.forEach((opt, optIdx) => {
-                const label = document.createElement('label');
-                label.className = 'option-label';
-                
-                const checked = userAnswers[q.id] && userAnswers[q.id].text === opt.text ? 'checked' : '';
-                
-                label.innerHTML = `
-                    <input type="radio" name="q_opt" value="${optIdx}" ${checked} onchange="selectOption(${q.id}, ${optIdx})">
-                    <span>${opt.text}</span>
-                `;
-                optionsBox.appendChild(label);
-            });
+var AVES=[
+ ['Alimentación',[30,21,27,15,45]],
+ ['Acicalamiento',[20,35,12,28,17]],
+ ['Descanso',[16,10,18,17,10]],
+ ['Desplazamiento',[25,15,30,25,20]],
+ ['Orientación',[4,2,5,4,3]],
+ ['Defecación',[10,7,9,5,15]],
+ ['Comunicación',[15,30,19,26,10]]
+];
+function avesHTML(){
+  var h='<p>Un científico estudia el comportamiento de cinco aves a lo largo de <b>cuatro sesiones de 30 minutos</b> cada una (120 minutos en total por ave). La tabla registra, en minutos, el tiempo dedicado a cada actividad.</p><div class="tbl-wrap"><table class="data" style="min-width:480px"><tr><th>Actividad</th><th>Ave 1</th><th>Ave 2</th><th>Ave 3</th><th>Ave 4</th><th>Ave 5</th></tr>';
+  AVES.forEach(function(r,i){
+    h+='<tr><td>'+(i+1)+'. '+r[0]+'</td>';
+    r[1].forEach(function(v){h+='<td>'+v+'</td>';});
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  return h;
+}
 
-            // Actualizar botones de navegación
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            const currentNavBtn = document.getElementById(`nav-${index}`);
-            if(currentNavBtn) currentNavBtn.classList.add('active');
+function pistasHTML(){
+  var cx=180,cy=180,R=150,h='';
+  h+='<p>Las pistas de aterrizaje de los aeropuertos se marcan en sus extremos de acuerdo con su alineación con el norte magnético: cada pista recibe dos números (uno en cada extremo) que corresponden a los dos primeros dígitos de la dirección magnética en grados. Por ejemplo, una aeronave orientada hacia los <b>120°</b> aterriza en el extremo <b>12</b>.</p>';
+  h+='<svg class="chart" viewBox="0 0 360 360" style="max-width:430px;margin:10px auto">';
+  h+='<circle cx="180" cy="180" r="150" fill="#f4f8ff" stroke="#0e2a54" stroke-width="2"/>';
+  for(var a=0;a<360;a+=15){
+    var rad=a*Math.PI/180, s=Math.sin(rad), c=-Math.cos(rad);
+    var r1=(a%90===0)?132:140;
+    h+='<line x1="'+(cx+r1*s)+'" y1="'+(cy+r1*c)+'" x2="'+(cx+R*s)+'" y2="'+(cy+R*c)+'" stroke="#0e2a54" stroke-width="'+(a%90===0?2.5:1)+'"/>';
+  }
+  h+='<text x="180" y="22" font-size="15" font-weight="700" text-anchor="middle" fill="#ce1126">N · 0°</text>';
+  h+='<text x="345" y="185" font-size="14" font-weight="700" text-anchor="middle" fill="#0e2a54">E · 90°</text>';
+  h+='<text x="180" y="352" font-size="14" font-weight="700" text-anchor="middle" fill="#0e2a54">S · 180°</text>';
+  h+='<text x="16" y="185" font-size="14" font-weight="700" text-anchor="middle" fill="#0e2a54">O · 270°</text>';
+  h+='<g transform="rotate(120 180 180)"><rect x="166" y="70" width="28" height="220" rx="5" fill="#3a465c"/><line x1="180" y1="84" x2="180" y2="276" stroke="#fff" stroke-width="3" stroke-dasharray="12 10"/></g>';
+  h+='<text x="296" y="256" font-size="20" font-weight="700" text-anchor="middle" fill="#0e2a54">12</text>';
+  h+='<text x="64" y="116" font-size="20" font-weight="700" text-anchor="middle" fill="#0e2a54">30</text>';
+  h+='<line x1="318" y1="260" x2="284" y2="240" stroke="#ce1126" stroke-width="2" stroke-dasharray="5 5"/>';
+  h+='<g transform="translate(322 262) rotate(120)"><path d="M0,-14 L9,11 L0,5 L-9,11 Z" fill="#17233b"/></g>';
+  h+='</svg>';
+  h+='<p class="note">La aeronave de color oscuro está orientada hacia los 120° magnéticos en su aterrizaje, por lo que aterriza en el extremo 12.</p>';
+  return h;
+}
 
-            document.getElementById('btn-prev').disabled = index === 0;
-            
-            if(index === questions.length - 1) {
-                document.getElementById('btn-next').classList.add('hidden');
-                document.getElementById('btn-finish').classList.remove('hidden');
-            } else {
-                document.getElementById('btn-next').classList.remove('hidden');
-                document.getElementById('btn-finish').classList.add('hidden');
-            }
-        }
+function jabonHTML(){
+  var h='<p>Una microempresa de productos de aseo elabora jabón de tocador en dos presentaciones y ofrece tres contenidos para cada una. Cada presentación y contenido se encuentra disponible en <b>tres aromas</b>.</p>';
+  h+='<div class="tbl-wrap"><table class="data" style="min-width:340px"><tr><th>Presentación</th><th>Contenido</th><th>Precio por unidad</th></tr>';
+  [['Barra','110 g','$1.760'],['Barra','125 g','$2.000'],['Barra','150 g','$2.400'],['Líquido','300 mL','$5.100'],['Líquido','500 mL','$8.500'],['Líquido','700 mL','$11.900']].forEach(function(r){
+    h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+  });
+  h+='</table></div><div class="aromas"><span class="aroma">🌿 Natural</span><span class="aroma">🥥 Coco</span><span class="aroma">🍨 Vainilla</span></div>';
+  return h;
+}
 
-        function selectOption(qId, optionIndex) {
-            const q = questions.find(item => item.id === qId);
-            const selectedOpt = q.options[optionIndex];
-            
-            userAnswers[qId] = {
-                text: selectedOpt.text,
-                cat: selectedOpt.cat,
-                questionText: q.text,
-                module: q.module
-            };
+function espacioHTML(){
+  return '<p>Usualmente, las distancias en el espacio se miden en <b>años luz</b>. Un año luz corresponde a la distancia que recorre la luz en un año (aproximadamente 9,46 × 10<sup>12</sup> km). Un estudiante sabe que el diámetro de la Vía Láctea mide aproximadamente 10<sup>21</sup> m y usa la siguiente expresión:</p>'+
+  '<div class="formula">10<sup>21</sup> / (9,46 × 10<sup>12</sup>) = 10<sup>9</sup> / 9,46 ≈ 10<sup>6</sup> millones<small>El estudiante concluye que el diámetro es 10⁶ millones de años luz.</small></div>';
+}
 
-            const navBtn = document.getElementById(`nav-${currentQuestion}`);
-            if(navBtn) navBtn.classList.add('answered');
-        }
+function fuenteHTML(){
+  var h='<p>Para una fiesta infantil se tiene una fuente de chocolate con <b>tres niveles</b> cuyos recipientes son cilíndricos. El tubo cilíndrico que los une permite que el chocolate suba desde el nivel más bajo hasta el más alto; cuando el nivel superior se llena, el chocolate se desborda al nivel medio y, cuando este se llena, pasa al nivel inferior.</p>';
+  h+='<svg class="chart" viewBox="0 0 300 260" style="max-width:330px;margin:10px auto">';
+  h+='<rect x="146" y="26" width="8" height="196" fill="#8a5a3b" rx="3"/>';
+  h+='<ellipse cx="150" cy="222" rx="100" ry="16" fill="#cfd8e6" stroke="#0e2a54" stroke-width="2"/><rect x="50" y="182" width="200" height="40" fill="#cfd8e6" stroke="#0e2a54" stroke-width="2"/><ellipse cx="150" cy="182" rx="100" ry="16" fill="#e8eef8" stroke="#0e2a54" stroke-width="2"/><ellipse cx="150" cy="182" rx="88" ry="12" fill="#6b3f23"/>';
+  h+='<ellipse cx="150" cy="148" rx="70" ry="12" fill="#cfd8e6" stroke="#0e2a54" stroke-width="2"/><rect x="80" y="112" width="140" height="36" fill="#cfd8e6" stroke="#0e2a54" stroke-width="2"/><ellipse cx="150" cy="112" rx="70" ry="12" fill="#e8eef8" stroke="#0e2a54" stroke-width="2"/><ellipse cx="150" cy="112" rx="60" ry="9" fill="#6b3f23"/>';
+  h+='<ellipse cx="150" cy="82" rx="45" ry="9" fill="#cfd8e6" stroke="#0e2a54" stroke-width="2"/><rect x="105" y="52" width="90" height="30" fill="#cfd8e6" stroke="#0e2a54" stroke-width="2"/><ellipse cx="150" cy="52" rx="45" ry="9" fill="#e8eef8" stroke="#0e2a54" stroke-width="2"/><ellipse cx="150" cy="52" rx="37" ry="6" fill="#6b3f23"/>';
+  h+='<path d="M107 56 q-8 26 4 52" stroke="#6b3f23" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M193 56 q8 26 -4 52" stroke="#6b3f23" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 118 q-8 30 4 60" stroke="#6b3f23" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M218 118 q8 30 -4 60" stroke="#6b3f23" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  h+='<line x1="150" y1="238" x2="250" y2="238" stroke="#ce1126" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="252" font-size="12" text-anchor="middle" fill="#ce1126" font-weight="700">radio (r)</text>';
+  h+='<line x1="262" y1="182" x2="262" y2="222" stroke="#003893" stroke-width="1.5"/><text x="272" y="206" font-size="12" fill="#003893" font-weight="700">h</text>';
+  h+='</svg><p class="note">El organizador mide la altura (h) y el radio (r) del recipiente del nivel inferior para estimar la capacidad total.</p>';
+  return h;
+}
 
-        function navigate(dir) {
-            let nextIndex = currentQuestion + dir;
-            if(nextIndex >= 0 && nextIndex < questions.length) {
-                loadQuestion(nextIndex);
-            }
-        }
+var CTX={
+  sismos:{t:'Contexto · Sismos en el planeta (2001 – 2010)', r:'Preguntas 1 a 5', html:sismosHTML()},
+  testamento:{t:'Contexto · El testamento de la tía Antonia', r:'Preguntas 6 y 7', html:testamentoHTML()},
+  pilates:{t:'Contexto · Estudio de pilates', r:'Preguntas 8 y 9', html:pilatesHTML()},
+  vial:{t:'Contexto · Inversión en seguridad vial', r:'Preguntas 10 y 11', html:vialHTML()},
+  reciclaje:{t:'Contexto · Reciclaje de papel y cartón', r:'Preguntas 12 y 13', html:reciclajeHTML()},
+  aves:{t:'Contexto · Comportamiento de las aves', r:'Preguntas 14 a 16', html:avesHTML()},
+  pistas:{t:'Contexto · Pistas de aterrizaje y norte magnético', r:'Preguntas 17 a 19', html:pistasHTML()},
+  jabon:{t:'Contexto · Microempresa de jabón de tocador', r:'Preguntas 20 a 23', html:jabonHTML()},
+  espacio:{t:'Contexto · Años luz y la Vía Láctea', r:'Pregunta 24', html:espacioHTML()},
+  fuente:{t:'Contexto · Fuente de chocolate', r:'Pregunta 25', html:fuenteHTML()}
+};
 
-        function calculateResults() {
-            const answeredCount = Object.keys(userAnswers).length;
-            if(answeredCount < questions.length) {
-                if(!confirm(`Has respondido ${answeredCount} de ${questions.length} preguntas. ¿Deseas finalizar de todos modos?`)) {
-                    return;
-                }
-            }
+/* ---------- Preguntas ---------- */
+var Q=[
+{c:'sismos',k:'I',s:'Un sismólogo afirma que en cualquier año era más probable que hubiese sismos de baja que de alta magnitud. Según el registro histórico, la relación que justifica la opinión del sismólogo es:',
+ o:['A mayor magnitud, mayor cantidad de sismos.','A mayor magnitud, menor cantidad de sismos.','A mayor cantidad de sismos, menor magnitud de estos.','A mayor cantidad de sismos, mayor magnitud de estos.'],a:1,
+ e:'La tabla evidencia que los sismos de menor magnitud son los más frecuentes: 16.165 sismos de magnitud 5,0–5,9 frente a solo 12 de magnitud 8,0–8,9. Por tanto, a mayor magnitud, menor cantidad de sismos.'},
+{c:'sismos',k:'A',s:'A partir de los datos, una persona predice que en el 2011 se presentarán exactamente 173 sismos de magnitud igual o superior a 6,0 grados. Que suceda lo que esta persona predice es:',
+ o:['Imposible, pues el número de sismos, de cualquier magnitud, ha ido disminuyendo desde 2007.','Poco probable, porque, de acuerdo con la tendencia, el número de sismos en el 2011 será mayor que 173.','Incierto, pues a partir del número de sismos de cualquier magnitud presentado en el pasado no se puede predecir el número de sismos futuros.','Seguro, pues la tendencia de los dos años anteriores a 2011 indica que se presentarán 151 sismos de magnitud entre 6,0 y 6,9; 21 entre 7,0 y 7,9, y 1 superior a 8,0.'],a:2,
+ e:'Los sismos son eventos aleatorios: los registros del pasado describen lo ocurrido, pero no permiten predecir con certeza cuántos sismos ocurrirán en un año futuro. La predicción exacta de 173 sismos es incierta.'},
+{c:'sismos',k:'F',s:'¿Cuál de los siguientes cocientes permite estimar la cantidad de sismos mensuales?',
+ o:['Total de sismos sobre meses del año.','Total de sismos por año sobre meses del año.','Total de sismos por año sobre días del año.','Total de sismos sobre su magnitud.'],a:1,
+ e:'Para estimar cuántos sismos ocurren al mes se toma el total de sismos de un año y se divide entre los 12 meses del año.'},
+{c:'sismos',k:'I',s:'El promedio anual de sismos en la primera década del siglo XXI fue 3.783. Los años con el número de sismos más cercano y más lejano al promedio son:',
+ o:['2007 y 2010, respectivamente.','2006 y 2005, respectivamente.','2005 y 2002, respectivamente.','2002 y 2008, respectivamente.'],a:2,
+ e:'Comparando con el promedio (3.783): 2005 registró 3.849 (diferencia de 66, el más cercano) y 2002 registró 3.343 (diferencia de 440, el más lejano).'},
+{c:'sismos',k:'I',s:'En la primera década del siglo XXI, la proporción de sismos de magnitud entre 8,0 y 8,9 es de, aproximadamente:',
+ o:['1 de cada 3.000 sismos.','1 de cada 12 sismos.','12 de cada 18.000 sismos.','12 de cada 4.000 sismos.'],a:0,
+ e:'Hubo 12 sismos de magnitud 8,0–8,9 sobre un total de 36.919: 36.919 ÷ 12 ≈ 3.077, es decir, aproximadamente 1 de cada 3.000 sismos.'},
+{c:'testamento',k:'A',s:'Patricia está muy contenta, pues afirma que, de la forma en que su tía repartió el dinero de sus bienes, ella obtendrá más dinero que si la herencia se dividiera en partes iguales entre los familiares vivos de la tía según el esquema. La afirmación de Patricia es:',
+ o:['Incorrecta, pues de cualquiera de las dos formas los herederos reciben $32.000.000.','Correcta, pues según el testamento la herencia se distribuye entre 6 personas; de la otra forma se debe repartir entre 8.','Incorrecta, pues Patricia recibirá 10% de la herencia, que es menos que el 12,5% que recibiría con la otra distribución.','Correcta, pues el dinero se divide solo entre ella y su hermano.'],a:2,
+ e:'Según el testamento, Patricia recibe la mitad de la quinta parte que le correspondía a su madre Beatriz: 10% de la herencia. Repartida en partes iguales entre los 8 familiares vivos del esquema, recibiría 12,5%. Como 10% < 12,5%, su afirmación es incorrecta.'},
+{c:'testamento',k:'I',s:'¿Qué parte de la herencia le corresponde a Juan?',
+ o:['La quinta parte.','La mitad.','La octava parte.','La tercera parte.'],a:0,
+ e:'La herencia se divide en cinco partes iguales entre los sobrinos. Antonio, ya fallecido, deja un único heredero en el esquema: Juan, quien recibe íntegra la quinta parte que le correspondía a su padre.'},
+{c:'pilates',k:'A',s:'Camilo quiere inscribirse a las clases de pilates y escoger el total de sesiones mensual en la que el costo por sesión sea de menor precio. Camilo elige tomar 2 sesiones semanales. ¿Logra Camilo cumplir su propósito de que el costo por sesión sea el de menor precio?',
+ o:['No, pues el costo por sesión de menor precio lo obtiene si toma 4 sesiones por semana.','Sí, pues tomar 2 sesiones por semana tiene el menor costo mensual de todas las opciones.','No, pues se paga un menor precio por sesión si toma 3 sesiones por semana.','Sí, pues tomar menos sesiones garantiza pagar menos por cada una de ellas.'],a:0,
+ e:'Costo por sesión: 2/sem → $280.000 ÷ 8 = $35.000; 3/sem → $384.000 ÷ 12 = $32.000; 4/sem → $480.000 ÷ 16 = $30.000. El menor precio por sesión se logra con 4 sesiones semanales.'},
+{c:'pilates',k:'I',s:'¿Cuál de las siguientes afirmaciones es incorrecta?',
+ o:['Hay más horas disponibles de 8 a.m. a 1 p.m., que de 1 p.m. a 7 p.m.','Todos los días hay 5 horas disponibles.','Hay más horas disponibles de jueves a sábado, que de lunes a miércoles.','El sábado de 12 m. a 7 p.m. no hay clases asignadas.'],a:1,
+ e:'Según la Tabla 2, las horas libres por día son: lunes 4, martes 5, miércoles 5, jueves 7, viernes 7 y sábado 7. No todos los días tienen 5 horas disponibles, por eso la afirmación B es la incorrecta.'},
+{c:'vial',k:'I',s:'Durante el período 1996 – 2002, los años en los que se hizo mayor inversión en seguridad vial fueron:',
+ o:['1997, 1998, 1999 y 2000.','2000, 2001 y 2002.','1997, 1998 y 1999.','1996, 1997, 1998 y 1999.'],a:1,
+ e:'Las tres inversiones más altas del período fueron: 2001 (195,77 millones de euros), 2002 (194,39) y 2000 (166,36).'},
+{c:'vial',k:'F',s:'La inversión en seguridad se realiza el 10 de enero de cada año. En enero 10 de 2002, un euro equivalía a 2.800 pesos colombianos, aproximadamente. Se proponen los siguientes procedimientos para hallar el valor de la inversión en seguridad en pesos colombianos:<br>I. Convertir 194,39 millones de euros a pesos colombianos.<br>II. Convertir 2.800 pesos colombianos a euros.<br>III. Multiplicar 194,39 por 2.800 y luego dividir entre el total de años.<br>¿Cuál o cuáles de los procedimientos es correcto?',
+ o:['I y III solamente.','I solamente.','II y III solamente.','II solamente.'],a:1,
+ e:'El valor solicitado es la inversión del 10 de enero de 2002 (194,39 millones de euros) expresada en pesos: basta convertir esa cifra de euros a pesos (I). II convierte en sentido contrario y III divide sin sentido entre el número de años.'},
+{c:'reciclaje',k:'F',s:'Se realizó una campaña de reciclaje durante tres días en una unidad residencial, en la que se recogieron 2 toneladas diarias de papel y cartón; por tanto, se evitó la tala de 2 × 3 × 17 = 102 árboles adultos. Si esta campaña se efectuara durante 20 días en la misma unidad y se recolectara la misma cantidad, se podrían ahorrar:',
+ o:['680 litros de agua.','5.600 litros de agua.','300.000 litros de agua.','2.000.000 litros de agua.'],a:3,
+ e:'En 20 días se recolectan 2 × 20 = 40 toneladas. Como por cada tonelada se ahorran 50.000 litros de agua: 40 × 50.000 = 2.000.000 de litros.'},
+{c:'reciclaje',k:'A',s:'Una persona afirma: «Como al día se ahorran 140 litros de petróleo por cada tonelada de papel y cartón reciclado en la ciudad, durante un mes se ahorrarán exactamente 30 veces 140 litros de petróleo». Su afirmación es:',
+ o:['Correcta, porque el número 30 indica el número de días que tiene un mes.','Incorrecta, porque debe tener en cuenta las 150 toneladas de papel y cartón reciclado por día.','Correcta, porque tiene en cuenta que día tras día hay 140 litros más de petróleo ahorrado.','Incorrecta, porque debe tener en cuenta las 25 toneladas de papel y cartón reciclado por día.'],a:1,
+ e:'La ciudad produce 600 toneladas diarias y el 25% es papel y cartón: 600 × 0,25 = 150 toneladas diarias. El ahorro mensual sería 150 × 140 × 30 litros, no simplemente 30 × 140.'},
+{c:'aves',k:'A',s:'Los resultados indican que el ave 5 tarda más alimentándose que desplazándose. Esto es correcto, puesto que el tiempo en alimentación excede al de desplazamiento en:',
+ o:['20 minutos.','25 minutos.','33 minutos.','45 minutos.'],a:1,
+ e:'El ave 5 tarda 45 minutos en alimentación y 20 minutos en desplazamiento: 45 − 20 = 25 minutos de diferencia.'},
+{c:'aves',k:'A',s:'Al analizar los resultados, el científico afirma que la relación entre cada tiempo de las actividades del ave 1 y del ave 5 es 3:2. La afirmación del científico es:',
+ o:['Correcta, porque el tiempo invertido en las actividades 2, 5 y 6 por el ave 1 es igual al tiempo invertido en las actividades 4 y 7 por el ave 5.','Incorrecta, porque el tiempo invertido en las actividades 3, 6 y 7 por el ave 1 es igual al tiempo invertido en las actividades 4, 6 y 7 por el ave 5.','Correcta, porque para la actividad Comunicación la relación entre los tiempos está dada por 15/10 = 3/2.','Incorrecta, porque para la actividad Alimentación la relación entre los tiempos está dada por 30/45 = 2/3.'],a:3,
+ e:'La relación 3:2 debería cumplirse en todas las actividades. Sin embargo, en Alimentación el ave 1 tarda 30 minutos y el ave 5 tarda 45: 30/45 = 2/3, no 3/2. Por eso la afirmación es incorrecta.'},
+{c:'aves',k:'F',s:'El científico quiere identificar cuál de las aves cumple que: (1) tarda el doble del tiempo o más en alimentarse que en descansar, y (2) su defecación dura menos del 10% del tiempo total de las sesiones. Estas características corresponden al ave:',
+ o:['1.','2.','3.','5.'],a:1,
+ e:'El ave 2 tarda en alimentación (21 min) más del doble que en descanso (10 min), y su defecación dura 7 minutos, menos del 10% del total (12 min de 120). Las demás aves no cumplen ambas condiciones a la vez.'},
+{c:'pistas',k:'F',s:'Una pista marcada en un extremo con el número 24, en el extremo opuesto está marcada con el número:',
+ o:['06','18','36','42'],a:0,
+ e:'Los extremos de una misma pista difieren 180°, es decir, 18 unidades de numeración: 24 − 18 = 06.'},
+{c:'pistas',k:'F',s:'Al piloto de un avión que está alineado para aterrizar en el extremo 24 se le pide que cambie su rumbo girando 30 grados a su derecha para que use una pista libre. El número que encuentra en la nueva pista es:',
+ o:['06','21','27','54'],a:2,
+ e:'Aterrizar en el extremo 24 implica volar con rumbo 240°. Al girar 30° a la derecha, el nuevo rumbo es 240° + 30° = 270°, que corresponde al extremo 27.'},
+{c:'pistas',k:'F',s:'Un avión que despega en dirección al extremo 32, va hacia el:',
+ o:['Sureste.','Noreste.','Suroeste.','Noroeste.'],a:3,
+ e:'El extremo 32 corresponde a un rumbo de 320°, ubicado entre el oeste (270°) y el norte (360°): es decir, hacia el noroeste.'},
+{c:'jabon',k:'I',s:'La etiqueta del jabón debe especificar tres aspectos: presentación, contenido y aroma. ¿Cuántas etiquetas diferentes debe utilizar la fábrica?',
+ o:['2','6','12','18'],a:3,
+ e:'Por el principio multiplicativo: 2 presentaciones × 3 contenidos × 3 aromas = 18 etiquetas diferentes.'},
+{c:'jabon',k:'F',s:'De acuerdo con la información de la tabla, si se conservara la relación entre el contenido y el precio por unidad, ¿cuál debería ser el precio de la presentación de jabón líquido con contenido de 1.800 mL?',
+ o:['$15.300','$18.000','$30.600','$31.660'],a:2,
+ e:'El precio por mL del jabón líquido es constante: $5.100 ÷ 300 = $17 por mL (igual en 500 y 700 mL). Entonces 1.800 mL × $17 = $30.600.'},
+{c:'jabon',k:'F',s:'Un tanque almacena exactamente la cantidad de jabón líquido necesaria para envasar exactamente 50 unidades de cada tipo de contenido. Teniendo en cuenta que 1 litro contiene 1.000 mL, ¿cuál es la capacidad del tanque?',
+ o:['15 litros.','75 litros.','1.500 litros.','75.000 litros.'],a:1,
+ e:'El tanque debe surtir 50 unidades de cada contenido líquido: 50 × (300 + 500 + 700) mL = 75.000 mL. Como 1 L = 1.000 mL, la capacidad es de 75 litros.'},
+{c:'jabon',k:'F',s:'La microempresa otorga incentivos a los vendedores cuyas ventas semanales sean superiores a $500.000. Según el registro de ventas de la semana (unidades vendidas por cada contenido), ¿a cuál o cuáles de los vendedores se debe dar el incentivo?',
+ o:['I solamente.','III solamente.','I y II solamente.','I, II y III.'],a:2,
+ e:'Ventas de la semana: vendedor I = $1.131.600; vendedor II = $1.906.000; vendedor III = $316.600. Solo I y II superan los $500.000.'},
+{c:'espacio',k:'A',s:'El procedimiento del estudiante para determinar la cantidad de años luz del diámetro de la Vía Láctea es incorrecto, porque:',
+ o:['El denominador de la fracción debe expresarse en potencias de diez.','No se tiene en cuenta la equivalencia de unidades entre las magnitudes involucradas.','Para obtener el diámetro se debe determinar el producto entre ambas medidas relacionadas.','El resultado no se expresa en potencias de diez como los otros datos.'],a:1,
+ e:'El estudiante dividió 10²¹ m entre 9,46 × 10¹² km sin convertir las unidades: el diámetro está en metros y el año luz en kilómetros. Debe usarse la misma unidad antes de dividir.'},
+{c:'fuente',k:'A',s:'De las medidas halladas por el organizador (altura y radio del recipiente inferior) para estimar la capacidad total de la fuente, es verdadero afirmar que:',
+ o:['No son suficientes, pues falta conocer el peso del chocolate y la resistencia que tiene el material de los recipientes.','Son suficientes, pues si se llenan los otros recipientes, el chocolate se saldrá de la fuente cuando esta comience a operar.','No son suficientes, pues no toman en cuenta la capacidad de los otros recipientes y el chocolate del tubo de circulación.','Son suficientes, pues el recipiente más bajo es el que recibe el chocolate que se vierte de los otros dos.'],a:2,
+ e:'Conocer solo las medidas del recipiente inferior no basta: para estimar la capacidad total se requiere sumar la capacidad de los tres recipientes y el volumen de chocolate que ocupa el tubo de circulación.'}
+];
 
-            // Calcular puntajes por categoría
-            let scores = { AGRO: 0, TECH: 0, CREA: 0, SOC: 0 };
-            Object.values(userAnswers).forEach(ans => {
-                if(ans.cat && scores[ans.cat] !== undefined) {
-                    scores[ans.cat]++;
-                }
-            });
+/* ================= MOTOR ================= */
+var state={mode:null,cur:0,answers:new Array(Q.length).fill(null),locked:new Array(Q.length).fill(false),timeLeft:2700,timer:null};
+var $=function(id){return document.getElementById(id);};
+var LETTERS=['A','B','C','D'];
 
-            // Ordenar categorías por puntaje
-            let sortedCats = Object.keys(scores).sort((a,b) => scores[b] - scores[a]);
+function show(id){
+  ['home','quiz','results'].forEach(function(s){$(s).classList.toggle('on',s===id);});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function start(mode){
+  state.mode=mode; state.cur=0;
+  state.answers=new Array(Q.length).fill(null);
+  state.locked=new Array(Q.length).fill(false);
+  state.timeLeft=2700;
+  $('modeLabel').textContent = mode==='exam' ? '🎓 Modo Examen' : '✏️ Modo Práctica';
+  $('timerChip').style.display = mode==='exam' ? 'inline-block':'none';
+  buildPalette(); updateBar(); render(); show('quiz');
+  if(state.timer) clearInterval(state.timer);
+  if(mode==='exam'){
+    state.timer=setInterval(function(){
+      state.timeLeft--;
+      paintTimer();
+      if(state.timeLeft<=0){clearInterval(state.timer);finish(true);}
+    },1000);
+    paintTimer();
+  }
+}
+function paintTimer(){
+  var m=Math.floor(state.timeLeft/60), s=state.timeLeft%60;
+  $('timerChip').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  $('timerChip').classList.toggle('warn',state.timeLeft<300);
+}
+function buildPalette(){
+  var p=$('palette'); p.innerHTML='';
+  Q.forEach(function(q,i){
+    var b=document.createElement('button');
+    b.className='pal'; b.textContent=i+1;
+    b.onclick=function(){state.cur=i;render();};
+    p.appendChild(b);
+  });
+}
+function updateBar(){
+  var done=state.answers.filter(function(a){return a!==null;}).length;
+  $('answeredCount').textContent=done+' / '+Q.length;
+  $('progFill').style.width=(done/Q.length*100)+'%';
+  var pals=document.querySelectorAll('.pal');
+  pals.forEach(function(b,i){
+    b.classList.toggle('cur',i===state.cur);
+    b.classList.toggle('done',state.answers[i]!==null && i!==state.cur);
+  });
+}
+function render(){
+  var q=Q[state.cur], i=state.cur, ctx=CTX[q.c];
+  var html='<details class="ctx" open><summary><span class="ctx-tag">'+ctx.r+'</span> '+ctx.t+' <span class="chev">▼</span></summary><div class="ctx-body">'+ctx.html+'</div></details>';
+  html+='<div class="qcard"><div class="q-head"><span class="qnum">PREGUNTA '+(i+1)+' DE '+Q.length+'</span><span class="qcomp '+COMPS[q.k].cls+'">'+COMPS[q.k].name+'</span></div>';
+  html+='<p class="qstmt">'+q.s+'</p><div class="opts">';
+  var answered=state.answers[i]!==null, locked=state.locked[i];
+  q.o.forEach(function(op,k){
+    var cls='opt';
+    if(state.mode==='practice' && locked){
+      if(k===q.a) cls+=' ok';
+      else if(k===state.answers[i]) cls+=' bad';
+      else cls+=' dim';
+    } else if(state.answers[i]===k){ cls+=' sel'; }
+    html+='<button class="'+cls+'" data-k="'+k+'" '+(locked?'disabled':'')+'><span class="let">'+LETTERS[k]+'</span><span>'+op+'</span></button>';
+  });
+  html+='</div>';
+  if(state.mode==='practice' && locked){
+    var ok=state.answers[i]===q.a;
+    html+='<div class="feedback on '+(ok?'ok':'bad')+'"><b>'+(ok?'✅ ¡Correcto!':'❌ Incorrecto. La respuesta correcta es '+LETTERS[q.a]+'.')+'</b>'+q.e+'</div>';
+  }
+  html+='<div class="qnav"><button class="btn ghost" id="btnPrev" '+(i===0?'disabled':'')+'>← Anterior</button><button class="btn primary" id="btnNext">'+(i===Q.length-1?'Finalizar →':'Siguiente →')+'</button></div></div>';
+  $('mainCol').innerHTML=html;
+  Array.prototype.forEach.call($('mainCol').querySelectorAll('.opt'),function(b){
+    b.onclick=function(){select(parseInt(b.getAttribute('data-k'),10));};
+  });
+  $('btnPrev').onclick=function(){state.cur--;render();};
+  $('btnNext').onclick=function(){ if(i===Q.length-1){askFinish();} else {state.cur++;render();} };
+  updateBar();
+}
+function select(k){
+  var i=state.cur;
+  if(state.locked[i]) return;
+  state.answers[i]=k;
+  if(state.mode==='practice') state.locked[i]=true;
+  render();
+  if(state.mode==='practice'){
+    var fb=document.querySelector('.feedback');
+    if(fb) fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+function askFinish(){
+  var pend=state.answers.filter(function(a){return a===null;}).length;
+  if(pend>0){
+    $('modalMsg').textContent='Aún tienes '+pend+' pregunta'+(pend===1?'':'s')+' sin responder. ¿Deseas finalizar de todos modos?';
+    $('modal').classList.add('on');
+  } else finish(true);
+}
+function finish(){
+  $('modal').classList.remove('on');
+  if(state.timer) clearInterval(state.timer);
+  show('results');
+  paintResults();
+}
+function paintResults(){
+  var ok=0,bad=0,nul=0;
+  Q.forEach(function(q,i){
+    if(state.answers[i]===null) nul++;
+    else if(state.answers[i]===q.a) ok++;
+    else bad++;
+  });
+  var pct=Math.round(ok/Q.length*100);
+  $('stOk').textContent=ok; $('stBad').textContent=bad; $('stNul').textContent=nul;
+  $('resMsg').textContent = pct>=90?'¡Desempeño sobresaliente! 🏆':pct>=70?'¡Muy buen desempeño! 🎉':pct>=50?'Buen avance, sigue practicando 💪':'Sigue practicando, ¡tú puedes! 📚';
+  setTimeout(function(){
+    $('donutFg').style.strokeDashoffset=389.56*(1-ok/Q.length);
+  },150);
+  var cur=0;
+  var anim=setInterval(function(){
+    cur++; $('scorePct').textContent=Math.round(cur/Q.length*ok*4)+'%';
+    if(cur>=25){$('scorePct').textContent=pct+'%';clearInterval(anim);}
+  },40);
+  /* competencias */
+  var totals={I:0,A:0,F:0}, oks={I:0,A:0,F:0};
+  Q.forEach(function(q,i){totals[q.k]++; if(state.answers[i]===q.a) oks[q.k]++;});
+  var cb='';
+  ['I','A','F'].forEach(function(k){
+    var p=totals[k]?Math.round(oks[k]/totals[k]*100):0;
+    cb+='<div class="cbar"><div class="lbl"><span style="color:'+COMPS[k].color+'">'+COMPS[k].name+'</span><span>'+oks[k]+' / '+totals[k]+' · '+p+'%</span></div><div class="track"><div class="fill" style="background:'+COMPS[k].color+'" data-w="'+p+'"></div></div></div>';
+  });
+  $('compBars').innerHTML=cb;
+  setTimeout(function(){
+    document.querySelectorAll('.fill').forEach(function(f){f.style.width=f.getAttribute('data-w')+'%';});
+  },200);
+  /* revisión */
+  var rv='';
+  Q.forEach(function(q,i){
+    var u=state.answers[i];
+    var st = u===null?'<span class="st nul">Sin responder</span>' : (u===q.a?'<span class="st ok">Correcta</span>':'<span class="st bad">Incorrecta</span>');
+    rv+='<details class="rev"><summary><span class="n">'+(i+1)+'</span>'+st+'<span class="sumt">'+q.s.replace(/<[^>]*>/g,' ')+'</span><span class="chev">▼</span></summary><div class="rev-body">';
+    rv+='<p class="qstmt">'+q.s+'</p>';
+    q.o.forEach(function(op,k){
+      var cls='rev-opt';
+      if(k===q.a) cls+=' ok'; else if(k===u) cls+=' bad';
+      var mark = k===q.a?' ✔':(k===u?' ✘ (tu respuesta)':'');
+      rv+='<div class="'+cls+'"><span class="let">'+LETTERS[k]+'.</span><span>'+op+mark+'</span></div>';
+    });
+    rv+='<div class="rev-exp"><b>Explicación ('+COMPS[q.k].name+'):</b> '+q.e+'</div></div></details>';
+  });
+  $('reviewList').innerHTML=rv;
+}
 
-            // Obtener carreras recomendadas
-            let topCareers = [];
-            sortedCats.forEach(cat => {
-                careerCatalog[cat].forEach(carrera => {
-                    if(topCareers.length < 3) {
-                        topCareers.push({ ...carrera, cat: cat, score: scores[cat] });
-                    }
-                });
-            });
+/* eventos */
+$('btnExam').onclick=function(){start('exam');};
+$('btnPractice').onclick=function(){start('practice');};
+$('btnFinish').onclick=function(){askFinish();};
+$('btnModalReview').onclick=function(){$('modal').classList.remove('on');};
+$('btnModalFinish').onclick=function(){finish();};
+$('btnRetry').onclick=function(){start(state.mode);};
+$('btnHome').onclick=function(){show('home');};
 
-            window.recommendedCareers = topCareers;
-            window.finalScores = scores;
-
-            // Renderizar resultados en pantalla
-            document.getElementById('test-screen').classList.add('hidden');
-            document.getElementById('results-screen').style.display = 'block';
-
-            const container = document.getElementById('careers-container');
-            container.innerHTML = '';
-
-            topCareers.forEach((car, i) => {
-                const card = document.createElement('div');
-                card.className = 'career-card';
-                card.innerHTML = `
-                    <h4>${i + 1}. ${car.name}</h4>
-                    <p style="font-size:0.95rem; margin-top:5px;">${car.desc}</p>
-                    <small style="color:#777;">Afinidad detectada en categoría: ${car.cat} (${car.score} puntos)</small>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function exportToTxt() {
-            let now = new Date();
-            let dateStr = now.toLocaleDateString('es-CO') + ' ' + now.toLocaleTimeString('es-CO');
-
-            let txtContent = "====================================================\n";
-            txtContent += "     INFORME DE RESULTADOS TEST VOCACIONAL (ICFES)   \n";
-            txtContent += "====================================================\n\n";
-            txtContent += `Estudiante: ${studentName}\n`;
-            txtContent += `Fecha de realización: ${dateStr}\n`;
-            txtContent += `Preguntas Respondidas: ${Object.keys(userAnswers).length} de ${questions.length}\n\n`;
-
-            txtContent += "----------------------------------------------------\n";
-            txtContent += "PUNTAJES OBTENIDOS POR ÁREA DE INTERÉS:\n";
-            txtContent += "----------------------------------------------------\n";
-            txtContent += `- Agroecología, Biotecnología & Territorio (AGRO): ${window.finalScores.AGRO} pts\n`;
-            txtContent += `- Tecnología, Programación & Ciencias Exactas (TECH): ${window.finalScores.TECH} pts\n`;
-            txtContent += `- Economía Creativa, Arte & Marketing Digital (CREA): ${window.finalScores.CREA} pts\n`;
-            txtContent += `- Impacto Social, Humanidades & Ciencias Políticas (SOC): ${window.finalScores.SOC} pts\n\n`;
-
-            txtContent += "----------------------------------------------------\n";
-            txtContent += "TOP 3 CARRERAS RECOMENDADAS:\n";
-            txtContent += "----------------------------------------------------\n";
-            window.recommendedCareers.forEach((c, idx) => {
-                txtContent += `${idx + 1}. ${c.name}\n   Descripción: ${c.desc}\n\n`;
-            });
-
-            txtContent += "====================================================\n";
-            txtContent += "DETALLE COMPLETO DE RESPUESTAS SELECCIONADAS:\n";
-            txtContent += "====================================================\n\n";
-
-            questions.forEach(q => {
-                let ans = userAnswers[q.id];
-                txtContent += `Pregunta ${q.id} [${q.module}]:\n`;
-                txtContent += `Enunciado: ${q.text}\n`;
-                txtContent += `Respuesta seleccionada: ${ans ? ans.text : "NO RESPONDIDA"}\n`;
-                txtContent += `----------------------------------------------------\n`;
-            });
-
-            // Descargar el archivo .txt
-            const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `Resultado_Test_Vocacional_${studentName.replace(/\s+/g, '_')}.txt`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-    </script>
+document.addEventListener('keydown',function(e){
+  if(!$('quiz').classList.contains('on') || $('modal').classList.contains('on')) return;
+  var k=e.key.toLowerCase();
+  var map={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3};
+  if(map.hasOwnProperty(k)) select(map[k]);
+  else if(e.key==='ArrowRight' && state.cur<Q.length-1){state.cur++;render();}
+  else if(e.key==='ArrowLeft' && state.cur>0){state.cur--;render();}
+});
+</script>
 </body>
 </html>
